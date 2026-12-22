@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<article class="topic-article">
+  <div class="breadcrumb">
+    <a href="{{ url_for('learning.learning_page') }}">Learn Something</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ url_for('learning.topics_page', category=topic.category_id) }}">{{ topic.category_name or 'Topics' }}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ topic.title }}</span>
+  </div>
+
+  <header class="article-header">
+    <div class="article-badges">
+      <span class="pill pill-green">{{ topic.category_name or 'Curiosity' }}</span>
+      <span class="pill pill-subtle">
+        {{ '✨ Gemini Deep Dive' if details.source == 'gemini' else '📚 Curated Preview' }}
+      </span>
+    </div>
+    <h1>{{ topic.title }}</h1>
+    <p class="article-hook">{{ details.hook }}</p>
+  </header>
+
+  <div class="article-body">
+    <section class="article-card">
+      <h2>The Story</h2>
+      {% for paragraph in details.overview.split('\n\n') %}
+        {% if paragraph.strip() %}
+          <p>{{ paragraph.strip() }}</p>
+        {% endif %}
+      {% endfor %}
+    </section>
+
+    <div class="article-two-col">
+      <section class="article-card">
+        <h2>Key Facts</h2>
+        <ul class="fact-list">
+          {% for fact in details.key_facts %}
+            <li>{{ fact }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="article-card">
+        <h2>Why It Matters</h2>
+        <p>{{ details.why_it_matters }}</p>
+      </section>
+    </div>
+
+    <section class="article-card">
+      <h2>Questions to Pull You Deeper</h2>
+      <ul class="question-list">
+        {% for q in details.further_questions %}
+          <li>{{ q }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <div class="article-actions">
+    <a href="{{ url_for('learning.topics_page', category=topic.category_id) }}" class="btn btn-secondary">
+      ← More {{ topic.category_name }}
+    </a>
+    <a href="{{ url_for('learning.random_topic') }}" class="btn btn-accent-green">
+      🎲 Next Random Rabbit Hole
+    </a>
+  </div>
+</article>
+
+{% if related_topics %}
+  <section class="section-block">
+    <div class="section-head">
+      <h2>Related Rabbit Holes</h2>
+    </div>
+    <div class="item-grid">
+      {% for rel in related_topics %}
+        <a href="{{ url_for('learning.topic_details', topic_id=rel.id) }}" class="item-card item-card-link card-hover-green">
+          <div class="item-card-top">
+            <span class="pill pill-green-soft">{{ rel.category_name }}</span>
+          </div>
+          <h3>{{ rel.title }}</h3>
+          <p class="item-desc">{{ rel.description }}</p>
+          <span class="card-footer-meta">Explore <span aria-hidden="true">→</span></span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ meta.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header accent-{{ meta.accent }}">
+  <div class="page-header-top">
+    <div>
+      <span class="pill pill-{{ meta.accent }}">
+        {{ '🧪' if meta.group == 'experiment' else '🌐' }} {{ meta.badge }}
+      </span>
+      <h1>{{ meta.title }}</h1>
+      <p class="muted">{{ meta.subtitle }}</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-accent-{{ meta.accent }} js-random-discovery"
+      data-group="{{ meta.group }}"
+      data-category="{{ selected_category or '' }}"
+      data-cta="{{ meta.cta }}"
+    >
+      🎲 {{ meta.random_label }}
+    </button>
+  </div>
+
+  <div class="chip-row" role="navigation" aria-label="{{ meta.title }} categories">
+    <a href="{{ url_for(meta.page_endpoint) }}"
+       class="chip chip-{{ meta.accent }} {% if not selected_category %}active{% endif %}">All</a>
+    {% for cat in categories %}
+      <a href="{{ url_for(meta.page_endpoint, category=cat) }}"
+         class="chip chip-{{ meta.accent }} {% if selected_category == cat %}active{% endif %}">
+        {{ cat }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if items %}
+  <section class="item-grid">
+    {% for item in items %}
+      <article class="item-card card-hover-{{ meta.accent }}">
+        <div class="item-card-top">
+          <span class="pill pill-subtle">{{ item.category or meta.badge }}</span>
+          {% if item.verified %}
+            <span class="verified-badge" title="Verified working link">✓ Verified</span>
+          {% endif %}
+        </div>
+        <h3>{{ item.name }}</h3>
+        <p class="item-desc">{{ item.description }}</p>
+        <div class="item-card-actions">
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent-{{ meta.accent }} btn-sm">
+            {{ meta.cta }} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="empty-state">
+    <h2>Nothing matched that filter.</h2>
+    <p class="muted">Explore all items in this section instead.</p>
+    <a href="{{ url_for(meta.page_endpoint) }}" class="btn btn-secondary">Show All</a>
+  </section>
+{% endif %}
+{% endblock %}
+
