@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_name }} — Stop Being Bored{% endblock %}
+
+{% block content %}
+<section class="hub-hero">
+  <div class="hub-frame">
+    <h1 class="hub-title">BORED?</h1>
+    <p class="hub-subtitle">Let's find something interesting to do.</p>
+    <p class="hub-caption">{{ app_tagline }}</p>
+
+    <div class="activity-grid">
+      <a href="{{ url_for('games.games_page') }}" class="activity-card card-blue">
+        <span class="card-emoji" aria-hidden="true">🎮</span>
+        <h2>Play Games</h2>
+        <p>Instant browser games, weird experiments and interactive websites.</p>
+        <span class="card-footer-meta">{{ counts.games }} curated picks <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a href="{{ url_for('learning.learning_page') }}" class="activity-card card-green">
+        <span class="card-emoji" aria-hidden="true">🔍</span>
+        <h2>Learn Something</h2>
+        <p>Mysteries, history, science and fascinating rabbit holes.</p>
+        <span class="card-footer-meta">{{ counts.topics }} rabbit holes <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a href="{{ url_for('discovery.experiments_page') }}" class="activity-card card-purple">
+        <span class="card-emoji" aria-hidden="true">🧪</span>
+        <h2>Experiment</h2>
+        <p>Creative tools, simulations and unusual experiments.</p>
+        <span class="card-footer-meta">{{ counts.experiments }} interactive labs <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a href="{{ url_for('discovery.explore_page') }}" class="activity-card card-bronze">
+        <span class="card-emoji" aria-hidden="true">🌐</span>
+        <h2>Explore</h2>
+        <p>Discover strange, beautiful and unexpected corners of the internet.</p>
+        <span class="card-footer-meta">{{ counts.explore }} web corners <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <div class="hub-surprise">
+      <button type="button" class="btn-surprise-pill js-surprise-trigger">
+        <span aria-hidden="true">🎲</span> Surprise Me — Pick Anything
+      </button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

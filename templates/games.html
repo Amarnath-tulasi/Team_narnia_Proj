@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Play Games — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header accent-blue">
+  <div class="page-header-top">
+    <div>
+      <span class="pill pill-blue">🎮 Interactive Game Discovery</span>
+      <h1>Play Games</h1>
+      <p class="muted">Instant browser-based games with no downloads, installs, or endless searching.</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-accent-blue js-random-game"
+      data-category="{{ selected_category.id if selected_category else '' }}"
+    >
+      🎲 Pick Random Game
+    </button>
+  </div>
+
+  <div class="chip-row" role="navigation" aria-label="Game categories">
+    <a href="{{ url_for('games.games_page') }}"
+       class="chip {% if not selected_category %}active{% endif %}">All Games</a>
+    {% for cat in categories %}
+      <a href="{{ url_for('games.games_page', category=cat.id) }}"
+         class="chip {% if selected_category and selected_category.id == cat.id %}active{% endif %}">
+        {{ cat.name }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if games %}
+  <section class="item-grid">
+    {% for game in games %}
+      <article class="item-card card-hover-blue">
+        <div class="item-card-top">
+          <span class="pill pill-subtle">{{ game.category_name or 'Browser Game' }}</span>
+          {% if game.verified %}
+            <span class="verified-badge" title="Verified working link">✓ Verified</span>
+          {% endif %}
+        </div>
+        <h3>{{ game.name }}</h3>
+        <p class="item-desc">{{ game.description }}</p>
+        <div class="item-card-actions">
+          <a href="{{ game.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-accent-blue btn-sm">
+            Play Now <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="empty-state">
+    <h2>No games in this category yet.</h2>
+    <p class="muted">Try another category or return to all browser games.</p>
+    <a href="{{ url_for('games.games_page') }}" class="btn btn-secondary">Show All Games</a>
+  </section>
+{% endif %}
+{% endblock %}
+

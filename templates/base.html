@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('main.index') }}" class="brand">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" class="brand-logo" />
+        <span class="brand-name">{{ app_name }}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="{{ url_for('games.games_page') }}"
+           class="nav-link {% if request.blueprint == 'games' %}active{% endif %}">Play</a>
+        <a href="{{ url_for('learning.learning_page') }}"
+           class="nav-link {% if request.blueprint == 'learning' %}active{% endif %}">Learn</a>
+        <a href="{{ url_for('discovery.experiments_page') }}"
+           class="nav-link {% if request.endpoint == 'discovery.experiments_page' %}active{% endif %}">Experiment</a>
+        <a href="{{ url_for('discovery.explore_page') }}"
+           class="nav-link {% if request.endpoint == 'discovery.explore_page' %}active{% endif %}">Explore</a>
+        <button type="button" class="btn-surprise-nav js-surprise-trigger">
+          <span aria-hidden="true">✨</span> Surprise Me
+        </button>
+      </nav>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      {% if not_found %}
+        <section class="empty-state">
+          <p class="eyebrow">404</p>
+          <h1>That rabbit hole doesn't exist yet.</h1>
+          <p class="muted">Let's jump back to the main hub or spin up something unexpected.</p>
+          <div class="hero-actions">
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary">Back Home</a>
+            <button type="button" class="btn btn-secondary js-surprise-trigger">Surprise Me</button>
+          </div>
+        </section>
+      {% else %}
+        {% block content %}{% endblock %}
+      {% endif %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>{{ app_name }}</strong>
+        <span class="sep">·</span>
+        <span class="muted">{{ app_tagline }}</span>
+      </p>
+      <div class="status-pills">
+        <span class="status-pill {% if db_backend == 'mysql' %}status-ok{% else %}status-demo{% endif %}"
+              title="Active database backend">
+          DB: {{ 'MySQL' if db_backend == 'mysql' else 'Local SQLite' }}
+        </span>
+        <span class="status-pill {% if ai_enabled %}status-ok{% else %}status-demo{% endif %}"
+              title="Gemini AI status">
+          AI: {{ 'Gemini Live' if ai_enabled else 'Curated Mode' }}
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Spotlight modal for Surprise Me & Random Pick -->
+  <div class="modal-backdrop" id="spotlight-modal" hidden role="dialog" aria-modal="true" aria-labelledby="spotlight-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-meta">
+        <span class="pill" id="spotlight-label">Surprise</span>
+        <span class="pill pill-subtle" id="spotlight-category">Category</span>
+      </div>
+      <h2 id="spotlight-title">Finding something great...</h2>
+      <p id="spotlight-desc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <a id="spotlight-action" href="#" class="btn btn-primary">Open</a>
+        <button type="button" id="spotlight-reroll" class="btn btn-secondary">Spin Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

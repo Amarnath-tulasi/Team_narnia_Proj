@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Learn Something — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header accent-green">
+  <div class="page-header-top">
+    <div>
+      <span class="pill pill-green">🔍 Knowledge Exploration</span>
+      <h1>Learn Something</h1>
+      <p class="muted">Pick a curiosity category and fall straight into fascinating mysteries, science, history, and psychology.</p>
+    </div>
+    <a href="{{ url_for('learning.random_topic') }}" class="btn btn-accent-green">
+      🎲 Random Rabbit Hole
+    </a>
+  </div>
+</section>
+
+<section class="category-grid">
+  {% set icons = {
+    'Mysteries': '🕯️',
+    'Conspiracy Theories': '🕵️',
+    'Technology': '💻',
+    'Science': '⚛️',
+    'History': '🏛️',
+    'Psychology': '🧠',
+    'Space & Cosmos': '🌌'
+  } %}
+  {% for cat in categories %}
+    <a href="{{ url_for('learning.topics_page', category=cat.id) }}" class="category-card">
+      <span class="cat-icon" aria-hidden="true">{{ icons.get(cat.name, '✨') }}</span>
+      <h2>{{ cat.name }}</h2>
+      <p>{{ cat.description }}</p>
+      <span class="card-footer-meta">Explore topics <span aria-hidden="true">→</span></span>
+    </a>
+  {% endfor %}
+</section>
+
+{% if recent_topics %}
+  <section class="section-block">
+    <div class="section-head">
+      <h2>Jump Into a Rabbit Hole</h2>
+      <span class="muted">Saved discoveries ready to read</span>
+    </div>
+    <div class="item-grid">
+      {% for topic in recent_topics %}
+        <a href="{{ url_for('learning.topic_details', topic_id=topic.id) }}" class="item-card item-card-link card-hover-green">
+          <div class="item-card-top">
+            <span class="pill pill-green-soft">{{ topic.category_name or 'Knowledge' }}</span>
+          </div>
+          <h3>{{ topic.title }}</h3>
+          <p class="item-desc">{{ topic.description }}</p>
+          <span class="card-footer-meta">Read deep dive <span aria-hidden="true">→</span></span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
+
