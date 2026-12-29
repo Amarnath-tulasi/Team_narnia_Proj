@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Dices, Sparkles } from 'lucide-react
 import { generateTopics } from '../services/api';
 import { FALLBACK_TOPICS, LEARNING_CATEGORIES } from '../data/fallbackData';
 import { WORLD_MAP } from '../data/worlds';
+import TopicVisual from '../components/TopicVisual';
 
 const world = WORLD_MAP.learn;
 
@@ -86,14 +87,14 @@ export default function LearnWorldPage() {
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 font-display text-xs tracking-[0.2em] uppercase font-medium text-[#080a18] bg-[#e6c27a] hover:bg-[#f0d394] disabled:opacity-60 transition-colors"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-display text-xs tracking-[0.2em] uppercase font-medium text-[#080a18] bg-[#e6c27a] hover:bg-[#f0d394] disabled:opacity-60 transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               {generating ? 'Summoning...' : 'Generate Fresh Topics'}
             </button>
             <a
               href="/topics/random"
-              className="inline-flex items-center gap-2 px-5 py-3.5 font-display text-xs tracking-[0.2em] uppercase font-medium text-[#e6c27a] border border-[#e6c27a]/40 hover:border-[#e6c27a] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-display text-xs tracking-[0.2em] uppercase font-medium text-[#e6c27a] border border-[#e6c27a]/40 hover:border-[#e6c27a] transition-colors"
             >
               <Dices className="w-4 h-4" />
               Random Rabbit Hole
@@ -154,10 +155,18 @@ export default function LearnWorldPage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.3) }}
-              className="group flex flex-col justify-between p-6 rounded-3xl border border-amber-200/15 bg-gradient-to-b from-[#131a3d]/80 to-[#080d22]/85 hover:border-amber-300/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_46px_rgba(244,201,107,0.16)]"
+              className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-amber-200/15 bg-gradient-to-b from-[#131a3d]/80 to-[#080d22]/85 hover:border-amber-300/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_46px_rgba(244,201,107,0.16)]"
             >
-              <div>
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-amber-300/12 text-amber-200 border border-amber-300/25">
+              <a href={`/topics/${topic.id}`} aria-label={`Open ${topic.title}`} className="relative block focus:outline-none">
+                <TopicVisual title={topic.title} categoryName={topic.category_name || activeCategoryObj?.name} />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080a18]/55 via-transparent to-transparent" />
+                <span className="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center bg-[#e6c27a] border border-white/35 text-[#080a18] shadow-[0_0_20px_rgba(230,194,122,0.55)] transition-all duration-300 group-hover:scale-110">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </a>
+
+              <div className="flex-1 flex flex-col p-6">
+                <span className="self-start inline-flex items-center gap-1.5 text-[10px] font-mono tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-amber-300/12 text-amber-200 border border-amber-300/25">
                   <BookOpen className="w-3 h-3" />
                   {topic.category_name || activeCategoryObj?.name || 'Knowledge'}
                 </span>
@@ -168,13 +177,6 @@ export default function LearnWorldPage() {
                   {topic.description}
                 </p>
               </div>
-              <a
-                href={`/topics/${topic.id}`}
-                className="mt-6 inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs font-semibold tracking-[0.16em] uppercase text-amber-100 bg-white/[0.05] border border-amber-200/20 group-hover:border-amber-300/60 group-hover:bg-amber-400/15 transition-all"
-              >
-                <span>Open Deep Dive</span>
-                <ArrowUpRight className="w-4 h-4 text-amber-200" />
-              </a>
             </motion.article>
           ))}
         </div>

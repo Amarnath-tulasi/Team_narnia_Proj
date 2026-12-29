@@ -95,7 +95,7 @@ export default function BeyondCarousel({ onEnterWorld }) {
                   className="group block w-full text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c27a]"
                 >
                   <div
-                    className="relative aspect-[4/5] w-full overflow-hidden border border-white/[0.1] bg-[#0b0e21] transition-all duration-500 group-hover:border-white/30"
+                    className="beyond-frame relative aspect-[4/5] w-full overflow-hidden border border-white/[0.1] bg-[#0b0e21] transition-all duration-500 group-hover:border-white/30"
                     style={{
                       boxShadow: 'inset 0 0 60px rgba(8,10,24,0.85)',
                     }}

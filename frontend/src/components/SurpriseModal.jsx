@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 
 const ACCENT_STYLES = {
   play: { color: '#9d7aff', glow: 'rgba(157,122,255,0.45)', label: 'Gaming Dimension' },
@@ -16,6 +17,8 @@ const ACCENT_STYLES = {
 
 export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll }) {
   const navigate = useNavigate();
+  const { theme: colorMode } = useTheme();
+  const isLight = colorMode === 'light';
 
   useEffect(() => {
     if (!isOpen) return;
@@ -65,9 +68,15 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll
             exit={{ opacity: 0, scale: 0.92, y: 12 }}
             transition={{ type: 'spring', stiffness: 280, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#130f31]/95 via-[#0b0d24]/95 to-[#070817]/95 border border-white/15 overflow-hidden"
+            className={`relative w-full max-w-lg rounded-3xl p-7 sm:p-8 border overflow-hidden ${
+              isLight
+                ? 'bg-gradient-to-b from-white/95 via-[#f7f3ff]/96 to-[#efe8ff]/95 border-violet-300/45 text-[#171133]'
+                : 'bg-gradient-to-b from-[#130f31]/95 via-[#0b0d24]/95 to-[#070817]/95 border-white/15'
+            }`}
             style={{
-              boxShadow: `0 0 80px ${theme.glow}, 0 28px 80px rgba(0,0,0,0.8)`,
+              boxShadow: isLight
+                ? `0 28px 80px rgba(76, 29, 149, 0.22), 0 0 40px ${theme.glow}`
+                : `0 0 80px ${theme.glow}, 0 28px 80px rgba(0,0,0,0.8)`,
             }}
           >
             {/* Rotating halo glow */}

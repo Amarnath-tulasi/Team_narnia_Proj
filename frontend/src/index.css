@@ -3,15 +3,37 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  :root,
+  html[data-theme='dark'] {
     --bg: #080a18;
+    --bg-surface: #0e122b;
+    --bg-card: rgba(20, 17, 48, 0.78);
     --fg: #f3f0ff;
+    --fg-soft: #d7d3ef;
     --muted: #9ba0be;
     --gold: #e6c27a;
+    --border-subtle: rgba(255, 255, 255, 0.1);
     --world-play: #b68aff;
     --world-learn: #e6c27a;
     --world-experiment: #67e8f9;
     --world-explore: #7dd3fc;
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    --bg: #ffffff;
+    --bg-surface: #f7f7f8;
+    --bg-card: #ffffff;
+    --fg: #11111b;
+    --fg-soft: #272736;
+    --muted: #525260;
+    --gold: #78511a;
+    --border-subtle: rgba(17, 17, 27, 0.1);
+    --world-play: #4c1d95;
+    --world-learn: #78511a;
+    --world-experiment: #1e40af;
+    --world-explore: #0f766e;
+    color-scheme: light;
   }
 
   html {
@@ -25,13 +47,276 @@
     min-height: 100vh;
     font-family: 'Manrope', system-ui, sans-serif;
     background-color: var(--bg);
+    color: var(--fg);
     background-image:
       radial-gradient(ellipse 80% 50% at 50% 0%, rgba(109, 40, 217, 0.14), transparent 60%),
       radial-gradient(ellipse 55% 40% at 85% 65%, rgba(56, 189, 248, 0.08), transparent 60%);
+    transition: background-color 0.4s ease, color 0.35s ease;
     overflow-x: hidden;
+  }
+
+  /* Pure clean editorial white background for Light Mode — zero lavender/blue wash */
+  html[data-theme='light'] body {
+    background: #ffffff !important;
+    background-image: none !important;
   }
 }
 
+/* ============================================================
+   PURE EDITORIAL — Clean, Mature Light Mode
+   ============================================================ */
+html[data-theme='light'] .bg-\[\#080a18\],
+html[data-theme='light'] .bg-\[\#080a18\]\/88,
+html[data-theme='light'] .bg-\[\#080a18\]\/40,
+html[data-theme='light'] .bg-\[\#080a18\]\/35 {
+  background-color: transparent !important;
+}
+
+/* Hide tinted colored blur glows / nebula overlays in Light Mode (keep hero scrims & warp transition!) */
+html[data-theme='light'] .pointer-events-none.blur-3xl,
+html[data-theme='light'] .pointer-events-none.fixed.inset-0:not(.portal-transition-overlay),
+html[data-theme='light'] #worlds > div.pointer-events-none,
+html[data-theme='light'] #universe .blur-3xl,
+html[data-theme='light'] #worlds .blur-3xl,
+html[data-theme='light'] .starfield-subtle {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Keep the warp tunnel transition crisp & cinematic even in Light Mode */
+html[data-theme='light'] .portal-transition-overlay {
+  display: flex !important;
+  background-color: #060714 !important;
+}
+html[data-theme='light'] .portal-transition-overlay h2,
+html[data-theme='light'] .portal-transition-overlay p {
+  color: #f7f4ff !important;
+}
+
+/* Explicitly keep hero white readability scrims crisp & visible in Light Mode */
+html[data-theme='light'] .hero-scrim-light {
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.96) 36%,
+    rgba(255, 255, 255, 0.65) 56%,
+    rgba(255, 255, 255, 0.08) 78%,
+    transparent 100%
+  ) !important;
+}
+
+html[data-theme='light'] .hero-fade-bottom {
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.72) 48%, transparent 100%) !important;
+}
+
+html[data-theme='light'] .hero-fade-top {
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), transparent) !important;
+}
+
+/* Strong readable world CTA links inside #worlds in Light Mode */
+html[data-theme='light'] #worlds button > span:last-child {
+  color: #1f1b2e !important;
+  border-color: rgba(31, 27, 46, 0.35) !important;
+}
+html[data-theme='light'] #worlds button:hover > span:last-child {
+  color: #4c1d95 !important;
+  border-color: #4c1d95 !important;
+}
+
+/* Crisp dark ink on #worlds number tags & titles */
+html[data-theme='light'] #worlds button > p span {
+  color: #4c1d95 !important;
+}
+
+html[data-theme='light'] header {
+  border-color: rgba(22, 18, 43, 0.08) !important;
+}
+
+html[data-theme='light'] header.backdrop-blur-xl {
+  background-color: rgba(250, 249, 252, 0.9) !important;
+  box-shadow: 0 4px 24px rgba(22, 18, 43, 0.06);
+}
+
+html[data-theme='light'] header.bg-gradient-to-b {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(250, 249, 252, 0.95),
+    rgba(250, 249, 252, 0.55),
+    transparent
+  ) !important;
+}
+
+html[data-theme='light'] .bg-\[\#0a0d22\]\/96,
+html[data-theme='light'] .bg-\[\#0b0e21\],
+html[data-theme='light'] .bg-\[\#0c0f24\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 12px 32px rgba(22, 18, 43, 0.08);
+}
+
+/* Neutral crisp footer in Light Mode */
+html[data-theme='light'] footer {
+  background: #f7f7f8 !important;
+  border-color: rgba(17, 17, 27, 0.08) !important;
+}
+
+/* Crisp, high-contrast charcoal-indigo ink */
+html[data-theme='light'] .text-\[\#f3f0ff\],
+html[data-theme='light'] .text-\[\#f7f4ff\],
+html[data-theme='light'] .text-\[\#f3f0ff\]\/95,
+html[data-theme='light'] .text-\[\#f3f0ff\]\/92,
+html[data-theme='light'] .text-\[\#f3f0ff\]\/85,
+html[data-theme='light'] .text-white,
+html[data-theme='light'] .text-white\/95,
+html[data-theme='light'] .text-white\/90 {
+  color: #16122b !important;
+}
+
+/* Keep crisp white text on solid dark/violet buttons */
+html[data-theme='light'] .bg-\[\#7c3aed\],
+html[data-theme='light'] .bg-\[\#7c3aed\] *,
+html[data-theme='light'] .bg-violet-700,
+html[data-theme='light'] .bg-violet-700 * {
+  color: #ffffff !important;
+}
+
+html[data-theme='light'] .bg-\[\#7c3aed\] {
+  background: #4c1d95 !important;
+  box-shadow: 0 8px 22px rgba(76, 29, 149, 0.24) !important;
+}
+
+html[data-theme='light'] .bg-\[\#7c3aed\]:hover {
+  background: #5b21b6 !important;
+}
+
+html[data-theme='light'] .text-\[\#e6c27a\],
+html[data-theme='light'] .text-\[\#e6c27a\]\/90 {
+  color: #7a5418 !important;
+}
+
+html[data-theme='light'] .text-\[\#9ba0be\],
+html[data-theme='light'] .text-\[\#b6bad3\],
+html[data-theme='light'] .text-\[\#c9cbe0\]\/80,
+html[data-theme='light'] .text-\[\#d7d3ef\]\/90,
+html[data-theme='light'] .text-\[\#cfd3ec\]\/75,
+html[data-theme='light'] .text-\[\#a3a8c3\],
+html[data-theme='light'] .text-\[\#7c82a3\],
+html[data-theme='light'] .text-slate-200,
+html[data-theme='light'] .text-slate-300,
+html[data-theme='light'] .text-slate-300\/90 {
+  color: #4a4463 !important;
+}
+
+html[data-theme='light'] .text-violet-200,
+html[data-theme='light'] .text-violet-200\/80,
+html[data-theme='light'] .text-amber-100,
+html[data-theme='light'] .text-amber-200,
+html[data-theme='light'] .text-amber-200\/80,
+html[data-theme='light'] .text-amber-200\/75 {
+  color: #4c1d95 !important;
+}
+
+html[data-theme='light'] .border-white\/10,
+html[data-theme='light'] .border-white\/12,
+html[data-theme='light'] .border-white\/15,
+html[data-theme='light'] .border-white\/25,
+html[data-theme='light'] .border-white\/30,
+html[data-theme='light'] .border-white\/\[0\.06\],
+html[data-theme='light'] .border-white\/\[0\.08\],
+html[data-theme='light'] .border-white\/\[0\.1\],
+html[data-theme='light'] .border-violet-300\/15,
+html[data-theme='light'] .border-amber-200\/15 {
+  border-color: rgba(22, 18, 43, 0.12) !important;
+}
+
+/* Clean crisp white cards */
+html[data-theme='light'] article[class*='from-\[\#17123a\]'],
+html[data-theme='light'] article[class*='from-\[\#131a3d\]'],
+html[data-theme='light'] article[class*='from-\[\#131234\]'] {
+  background: #ffffff !important;
+  border-color: rgba(22, 18, 43, 0.1) !important;
+  box-shadow: 0 10px 28px rgba(22, 18, 43, 0.06) !important;
+}
+
+html[data-theme='light'] .bg-\[\#0d1430\]\/60 {
+  background-color: #ffffff !important;
+  border-color: rgba(22, 18, 43, 0.1) !important;
+}
+
+/* Clean crisp headline with no muddy shadow in Light Mode */
+html[data-theme='light'] .hero-title-glow {
+  text-shadow: 0 1px 16px rgba(255, 255, 255, 0.9);
+}
+
+/* Restyle the SAME hero artwork into a serene daylight silver-lavender tone */
+html[data-theme='light'] .hero-art-img {
+  filter: brightness(1.18) contrast(0.92) saturate(0.72) hue-rotate(8deg);
+}
+
+html[data-theme='light'] .hero-fog-layer {
+  opacity: 0.4 !important;
+  filter: brightness(1.8) saturate(0.5);
+}
+
+/* Soft porcelain readability scrim over hero image in Light Mode */
+html[data-theme='light'] .hero-scrim-light {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 249, 252, 0.97) 0%,
+    rgba(250, 249, 252, 0.88) 38%,
+    rgba(244, 242, 248, 0.35) 66%,
+    rgba(244, 242, 248, 0.06) 100%
+  ) !important;
+}
+
+html[data-theme='light'] .hero-fade-bottom {
+  background: linear-gradient(to top, #faf9fc 0%, rgba(250, 249, 252, 0.65) 45%, transparent 100%) !important;
+}
+
+html[data-theme='light'] .hero-fade-top {
+  background: linear-gradient(to bottom, rgba(250, 249, 252, 0.94), transparent) !important;
+}
+
+/* Crisp framed circular medallions for the four floating islands in Light Mode */
+html[data-theme='light'] .island-artwork {
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 9999px;
+  border: 3px solid #ffffff;
+  filter: brightness(1.06) contrast(0.98) saturate(0.9);
+  box-shadow:
+    0 0 0 1px rgba(22, 18, 43, 0.08),
+    0 18px 36px rgba(22, 18, 43, 0.14);
+}
+
+/* Tone down extra colored glow overlays inside Light Mode sections */
+html[data-theme='light'] #worlds > div.pointer-events-none,
+html[data-theme='light'] #universe .blur-3xl,
+html[data-theme='light'] .starfield-subtle {
+  opacity: 0.14 !important;
+}
+
+html[data-theme='light'] button[class*='hover:border-\[\#e6c27a\]'] {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(22, 18, 43, 0.2) !important;
+  color: #16122b !important;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #f1eff6;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(76, 29, 149, 0.28);
+}
+
+/* Dark mode luminous accents */
 .hero-title-glow {
   text-shadow:
     0 0 32px rgba(196, 181, 253, 0.44),
@@ -68,24 +353,36 @@
 }
 
 @keyframes kenburns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
 }
 
 @keyframes drift {
-  0%, 100% {
-    transform: translate3d(-2%, 0, 0);
-  }
-  50% {
-    transform: translate3d(2%, -1.5%, 0);
-  }
+  0%, 100% { transform: translate3d(-2%, 0, 0); }
+  50% { transform: translate3d(2%, -1.5%, 0); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  animation: orbitSpin 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.orbit-planet {
+  animation: orbitCounterSpin 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
 }
 
 .animate-kenburns {
@@ -112,9 +409,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

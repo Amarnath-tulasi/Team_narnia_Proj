@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Sparkles, X } from 'lucide-react';
+import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { WORLDS } from '../data/worlds';
+import { useTheme } from '../context/ThemeContext';
 
 export function VismayoraLogo({ size = 28 }) {
   return (
@@ -23,6 +24,7 @@ export function VismayoraLogo({ size = 28 }) {
 
 export default function Navbar({ onSurprise, onNavigateWorld }) {
   const { pathname } = useLocation();
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -82,22 +84,42 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
             type="button"
             onClick={onSurprise}
             title="Surprise Me — Random Portal"
-            className="inline-flex items-center gap-1.5 font-display text-[11px] tracking-[0.22em] uppercase text-[#e6c27a]/90 hover:text-white border border-[#e6c27a]/35 hover:border-[#e6c27a] px-3.5 py-1.5 transition-colors duration-300"
+            className="inline-flex items-center gap-1.5 rounded-full font-display text-[11px] tracking-[0.22em] uppercase text-[#e6c27a]/90 hover:text-white border border-[#e6c27a]/35 hover:border-[#e6c27a] px-4 py-1.5 transition-colors duration-300"
           >
             <Sparkles className="w-3 h-3" />
             Rift
           </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to Astral Light Mode' : 'Switch to Cosmic Dark Mode'}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/15 hover:border-[#e6c27a] text-[#e6c27a] transition-all duration-300 hover:rotate-12"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          className="md:hidden p-2 border border-white/15 text-slate-100 hover:border-[#e6c27a]/50 transition-colors"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="p-2 rounded-full border border-white/15 text-[#e6c27a] transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            className="p-2 border border-white/15 text-slate-100 hover:border-[#e6c27a]/50 transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -143,7 +165,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
                 setMobileOpen(false);
                 onSurprise();
               }}
-              className="mt-2 py-2.5 flex items-center justify-center gap-2 font-display text-xs tracking-[0.24em] uppercase text-white bg-violet-700 hover:bg-violet-600 transition-colors"
+              className="mt-2 py-2.5 rounded-full flex items-center justify-center gap-2 font-display text-xs tracking-[0.24em] uppercase text-white bg-violet-700 hover:bg-violet-600 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" /> Surprise Me
             </button>

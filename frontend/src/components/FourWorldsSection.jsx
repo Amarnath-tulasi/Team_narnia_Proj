@@ -9,7 +9,7 @@ export default function FourWorldsSection({ onEnterWorld }) {
   return (
     <section
       id="worlds"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-14 sm:py-16 overflow-hidden"
       aria-labelledby="worlds-heading"
     >
       {/* Dynamic dark purple cosmic nebula wash shifting to hovered world color */}

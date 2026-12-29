@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { HERO_ART_CANDIDATES, WORLDS } from '../data/worlds';
-import { useResolvedArtwork } from './FloatingArtworkPortal';
+import { WORLDS } from '../data/worlds';
 import ErrorBoundary from './ErrorBoundary';
 
 const CosmicCanvas = lazy(() => import('./three/CosmicCanvas'));
@@ -17,7 +16,7 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
   const sectionRef = useRef(null);
   const [particles, setParticles] = useState(false);
   const [inView, setInView] = useState(true);
-  const heroArt = useResolvedArtwork(HERO_ART_CANDIDATES);
+  const bgSrc = '/art/hero-citadel.jpg';
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -38,9 +37,6 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
     return () => observer.disconnect();
   }, [reduce]);
 
-  // Fallback to the highest-resolution generated fantasy island painting if hero-citadel isn't placed yet
-  const bgSrc = heroArt || '/art/world-explore.jpg';
-
   return (
     <section
       ref={sectionRef}
@@ -55,15 +51,16 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
       <motion.div className="absolute -inset-6 -z-30" style={{ x: sceneX, y: sceneY }}>
         <img
           src={bgSrc}
+          fetchPriority="high"
           alt="A glowing magical portal opening onto a floating fantasy world beneath a moonlit cosmic sky"
-          className="animate-kenburns w-full h-full object-cover object-[76%_center] lg:object-[68%_center] brightness-[0.82] saturate-[1.08]"
+          className="hero-art-img animate-kenburns w-full h-full object-cover object-[76%_center] lg:object-[68%_center] brightness-[0.82] saturate-[1.08]"
         />
       </motion.div>
 
       {/* Layer 2: drifting violet/indigo atmospheric fog moving with the pointer for depth */}
       <motion.div
         aria-hidden="true"
-        className="absolute -inset-x-24 bottom-0 -z-20 h-2/3 pointer-events-none"
+        className="hero-fog-layer absolute -inset-x-24 bottom-0 -z-20 h-2/3 pointer-events-none"
         style={{ x: fogX, y: fogY }}
       >
         <div
@@ -91,14 +88,14 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
       {/* Readability scrims */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 pointer-events-none"
+        className="hero-scrim-light absolute inset-0 -z-10 pointer-events-none"
         style={{
           background:
             'linear-gradient(90deg, #080a18 0%, rgba(8,10,24,0.88) 38%, rgba(8,10,24,0.45) 62%, transparent 86%)',
         }}
       />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-[#080a18] to-transparent pointer-events-none" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#080a18]/80 to-transparent pointer-events-none" />
+      <div aria-hidden="true" className="hero-fade-bottom absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-[#080a18] to-transparent pointer-events-none" />
+      <div aria-hidden="true" className="hero-fade-top absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#080a18]/80 to-transparent pointer-events-none" />
 
       <motion.div
         initial="hidden"
@@ -140,7 +137,7 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
           <button
             type="button"
             onClick={() => onEnterWorld(WORLDS[0])}
-            className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#7c3aed] hover:bg-[#8b5cf6] text-white font-display text-xs tracking-[0.24em] font-medium uppercase transition-all duration-300 cta-purple-glow"
+            className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#7c3aed] hover:bg-[#8b5cf6] text-white font-display text-xs tracking-[0.24em] font-medium uppercase transition-all duration-300 cta-purple-glow"
           >
             Enter the universe
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -148,7 +145,7 @@ export default function CinematicHero({ onEnterWorld, onExploreWorlds }) {
           <button
             type="button"
             onClick={onExploreWorlds}
-            className="inline-flex items-center justify-center px-8 py-4 border border-white/30 bg-[#080a18]/40 hover:border-[#e6c27a] hover:text-[#e6c27a] text-[#f3f0ff] font-display text-xs tracking-[0.24em] font-medium uppercase backdrop-blur-sm transition-all duration-300"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-full border border-white/30 bg-[#080a18]/40 hover:border-[#e6c27a] hover:text-[#e6c27a] text-[#f3f0ff] font-display text-xs tracking-[0.24em] font-medium uppercase backdrop-blur-sm transition-all duration-300"
           >
             Explore the worlds
           </button>

@@ -169,7 +169,7 @@ export default function FloatingArtworkPortal({
               <img
                 src={artworkSrc}
                 alt={`${world.name} — ${world.realm} floating fantasy island`}
-                className={`w-full h-full object-contain transition-all duration-500 ${
+                className={`island-artwork w-full h-full object-contain transition-all duration-500 ${
                   isRasterMask ? 'scale-[1.12] object-cover mask-island mix-blend-lighten' : ''
                 } ${isHovered ? 'brightness-115 scale-[1.16]' : 'brightness-95'}`}
                 style={{

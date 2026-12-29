@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Dices } from 'lucide-react';
 import { getDiscoveries, getRandomDiscovery } from '../services/api';
 import { WORLD_MAP } from '../data/worlds';
+import DiscoveryVisual from '../components/DiscoveryVisual';
 
 export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
   const isExperiment = group === 'experiment';
@@ -89,7 +90,7 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
           <button
             type="button"
             onClick={handleRandom}
-            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-display text-xs tracking-[0.22em] uppercase font-medium text-[#080a18] transition-all hover:brightness-110"
+            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-display text-xs tracking-[0.22em] uppercase font-medium text-[#080a18] transition-all hover:brightness-110"
             style={{
               background: world.accent,
               boxShadow: `0 0 30px ${world.glowRgba}`,
@@ -153,10 +154,30 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.32) }}
-                className="group relative flex flex-col justify-between p-6 rounded-3xl border border-white/15 bg-gradient-to-b from-[#131234]/75 to-[#080a1c]/85 hover:border-white/35 transition-all duration-300 hover:-translate-y-1"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#131234]/75 to-[#080a1c]/85 hover:border-white/35 transition-all duration-300 hover:-translate-y-1"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${isExperiment ? 'Launch' : 'Visit'} ${item.name}`}
+                  className="relative block focus:outline-none"
+                >
+                  <DiscoveryVisual name={item.name} imageUrl={item.image_url} accent={world.accent} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080a18]/55 via-transparent to-transparent" />
+                  <span
+                    className="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center border border-white/35 text-[#080a18] transition-all duration-300 group-hover:scale-110"
+                    style={{
+                      background: world.accent,
+                      boxShadow: `0 0 22px ${world.glowRgba}`,
+                    }}
+                  >
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </a>
+
+                <div className="flex-1 flex flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span
                       className="text-[10px] font-mono tracking-[0.2em] uppercase px-2.5 py-1 rounded-full border"
                       style={{
@@ -180,16 +201,6 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
                     {item.description}
                   </p>
                 </div>
-
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs font-semibold tracking-[0.16em] uppercase text-white bg-white/[0.06] border border-white/15 group-hover:border-white/40 transition-all"
-                >
-                  <span>{isExperiment ? 'Launch Experiment' : 'Visit Website'}</span>
-                  <ArrowUpRight className="w-4 h-4" style={{ color: world.accent }} />
-                </a>
               </motion.article>
             ))}
           </div>

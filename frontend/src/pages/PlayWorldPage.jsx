@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Dices } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Dices, Play } from 'lucide-react';
 import { getGames, getRandomGame } from '../services/api';
 import { GAME_CATEGORIES } from '../data/fallbackData';
 import { WORLD_MAP } from '../data/worlds';
+import GameVisual from '../components/GameVisual';
 
 const world = WORLD_MAP.play;
 
@@ -76,7 +77,7 @@ export default function PlayWorldPage({ onOpenSpotlight }) {
           <button
             type="button"
             onClick={handleRandom}
-            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs tracking-[0.22em] uppercase font-display font-medium text-white bg-[#7c3aed] hover:bg-[#8b5cf6] transition-all cta-purple-glow"
+            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-xs tracking-[0.22em] uppercase font-display font-medium text-white bg-[#7c3aed] hover:bg-[#8b5cf6] transition-all cta-purple-glow"
           >
             <Dices className="w-4 h-4" />
             Pick Random Game
@@ -125,10 +126,25 @@ export default function PlayWorldPage({ onOpenSpotlight }) {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: Math.min(i * 0.04, 0.32) }}
-                className="group relative flex flex-col justify-between p-6 rounded-3xl border border-violet-300/15 bg-gradient-to-b from-[#17123a]/75 to-[#090b1f]/80 hover:border-sky-300/45 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(109,93,252,0.22)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-violet-300/15 bg-gradient-to-b from-[#17123a]/75 to-[#090b1f]/80 hover:border-sky-300/45 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(109,93,252,0.22)]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                <a
+                  href={game.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Play ${game.name}`}
+                  className="relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+                >
+                  <GameVisual name={game.name} imageUrl={game.image_url} />
+                  {/* Subtle hover veil + bottom-right corner circular Play button */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080a18]/55 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="absolute bottom-3 right-3 w-11 h-11 rounded-full flex items-center justify-center bg-[#7c3aed]/92 border border-white/35 text-white shadow-[0_0_22px_rgba(124,58,237,0.72)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#8b5cf6] group-hover:shadow-[0_0_32px_rgba(139,92,246,0.92)]">
+                    <Play className="w-4 h-4 ml-0.5 fill-current" />
+                  </span>
+                </a>
+
+                <div className="flex-1 flex flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="text-[10px] font-mono tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-200 border border-violet-400/25">
                       {game.category_name || 'Browser Game'}
                     </span>
@@ -145,16 +161,6 @@ export default function PlayWorldPage({ onOpenSpotlight }) {
                     {game.description}
                   </p>
                 </div>
-
-                <a
-                  href={game.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-between px-4 py-2.5 rounded-full text-xs font-semibold tracking-[0.16em] uppercase text-white bg-white/[0.06] border border-white/15 group-hover:border-sky-300/60 group-hover:bg-gradient-to-r group-hover:from-[#9d7aff]/35 group-hover:to-[#4cc9ff]/30 transition-all"
-                >
-                  <span>Play Now</span>
-                  <ArrowUpRight className="w-4 h-4 text-sky-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
               </motion.article>
             ))}
           </div>

@@ -176,3 +176,24 @@ Addressed visual feedback across the hero, Four Worlds row, Beyond carousel, and
 - **Upgraded `BeyondCarousel.jsx`**:
   - Removed flat geometric 2D canvas drawings (`BeyondSceneCanvas` no longer used); all 5 staggered gallery cards now display real painted fantasy artwork with dark editorial scrims.
 - **Zero Backend Modifications**: Verified via `git status --short`.
+
+---
+
+## 14. Symbolic Game Visual Banners on `/games`
+
+- **New `GameVisual.jsx` (`frontend/src/components/GameVisual.jsx`)**:
+  - Added unique custom glowing visual banners symbolizing all 15 games on the **PLAY** page (`2048` 4×4 numbered tile grid with golden `2048` tile, `Little Alchemy 2` elemental orbs, `Semantle` similarity bars, `TETR.IO` falling tetrominoes, `Slither.io` neon serpent, `Flappy Bird` silhouette between pillars, `Wordle` color-coded letter tiles, `GeoGuessr` globe pin, `The Wiki Game` linked constellation nodes, `Lichess` / `Chess.com` chess pieces on perspective boards, `Infinite Craft` element formula, `Slow Roads` twilight highway, `Skribbl.io` neon brush stroke, and `Quick, Draw!` sketched star).
+  - Automatically renders `game.image_url` first whenever the backend database supplies a real image URL.
+- **Updated `PlayWorldPage.jsx`**: Integrated `<GameVisual />` cleanly at the top of each game card with hover zoom & brighten animation.
+
+---
+
+## 15. Dark Mode & Light Mode ("Astral Daylight") Theme Toggle
+
+- **New `ThemeContext.jsx` (`frontend/src/context/ThemeContext.jsx`)**:
+  - Persists user choice in `localStorage` (`vismayora-theme`), defaulting to `'dark'`, and syncs `data-theme="dark" | "light"` plus Tailwind `dark` / `light` classes on `<html>`.
+- **Dual-Theme CSS System (`frontend/src/index.css`)**:
+  - **Dark Mode (Cosmic Night)**: Midnight-navy `#080a18`, starlight text `#f3f0ff`, warm gold `#e6c27a`, luminous violet `#7c3aed`.
+  - **Light Mode (Astral Daylight)**: Pearlescent lavender-ivory `#f6f3fc`, elevated soft alabaster surfaces `#efeaf8` / `#ffffff`, deep indigo ink `#1a1438`, burnished gold `#9a6b16`, subtle purple-tinted borders, and adaptive hero/island blending (`.hero-scrim-light`, `.hero-fade-bottom`, `.hero-fade-top`, `.island-artwork`).
+- **Updated `Navbar.jsx`, `App.jsx`, `CinematicHero.jsx`, `FloatingArtworkPortal.jsx`**:
+  - Added animated **Sun / Moon** theme toggle button in both desktop and mobile navigation.

@@ -50,7 +50,7 @@ export default function PortalTransition({ world, onComplete }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#060714] pointer-events-none overflow-hidden"
+          className="portal-transition-overlay fixed inset-0 z-[70] flex items-center justify-center bg-[#060714] pointer-events-none overflow-hidden"
           aria-hidden="true"
         >
           {/* Soft world-tinted radial depth glow */}

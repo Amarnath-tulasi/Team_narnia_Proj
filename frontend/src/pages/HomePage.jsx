@@ -2,7 +2,6 @@ import { Sparkles } from 'lucide-react';
 import CinematicHero from '../components/CinematicHero';
 import FourWorldsSection from '../components/FourWorldsSection';
 import UniverseIdeaSection from '../components/UniverseIdeaSection';
-import BeyondCarousel from '../components/BeyondCarousel';
 import { useReducedMotion } from '../hooks/useEnvironment';
 
 export default function HomePage({ onEnterWorld, onSurprise }) {
@@ -20,10 +19,9 @@ export default function HomePage({ onEnterWorld, onSurprise }) {
       <div className="relative z-10">
         <FourWorldsSection onEnterWorld={onEnterWorld} />
         <UniverseIdeaSection onEnterWorld={onEnterWorld} />
-        <BeyondCarousel onEnterWorld={onEnterWorld} />
 
         {/* FINAL ENCHANTED CTA */}
-        <section className="relative py-24 sm:py-28 px-5 sm:px-8 border-t border-white/[0.06] overflow-hidden">
+        <section className="relative py-16 sm:py-20 px-5 sm:px-8 border-t border-white/[0.06] overflow-hidden">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -44,7 +42,7 @@ export default function HomePage({ onEnterWorld, onSurprise }) {
             <button
               type="button"
               onClick={onSurprise}
-              className="mt-9 inline-flex items-center gap-3 px-8 py-4 bg-[#7c3aed] hover:bg-[#8b5cf6] text-white font-display text-xs tracking-[0.24em] font-medium uppercase transition-all duration-300 cta-purple-glow"
+              className="mt-9 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#7c3aed] hover:bg-[#8b5cf6] text-white font-display text-xs tracking-[0.24em] font-medium uppercase transition-all duration-300 cta-purple-glow"
             >
               <Sparkles className="w-4 h-4 text-[#e6c27a]" />
               Surprise Me

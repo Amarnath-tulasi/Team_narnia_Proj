@@ -9,6 +9,7 @@ import PlayWorldPage from './pages/PlayWorldPage';
 import LearnWorldPage from './pages/LearnWorldPage';
 import DiscoveryWorldPage from './pages/DiscoveryWorldPage';
 import { getStatus, getSurprise } from './services/api';
+import { ThemeProvider } from './context/ThemeContext';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -106,8 +107,10 @@ function MultiverseApp() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <MultiverseApp />
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <MultiverseApp />
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
