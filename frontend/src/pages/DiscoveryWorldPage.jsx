@@ -1,3 +1,4 @@
+import { SaveButton } from '../components/Cabinet';
 import WorldMark from '../components/WorldMark';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -158,6 +159,7 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
                 transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.32) }}
                 className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#131234]/75 to-[#080a1c]/85 hover:border-white/35 transition-all duration-300 hover:-translate-y-1"
               >
+                <SaveButton description={item.description} compact world={group} title={item.name} url={item.url} className="absolute top-3 right-3 z-10" />
                 <a
                   href={item.url}
                   target="_blank"

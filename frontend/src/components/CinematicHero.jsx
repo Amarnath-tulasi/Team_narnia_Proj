@@ -75,7 +75,7 @@ export default function CinematicHero({ onActivate, onExploreWorlds }) {
         transition={{ staggerChildren: 0.14, delayChildren: 0.12 }}
         className="mx-auto w-full max-w-7xl px-5 pb-12 pt-[max(22rem,50svh)] sm:px-8 md:pt-28 md:pb-24"
       >
-        <div className="max-w-2xl">
+        <div className="workshop-copy max-w-2xl">
           <motion.p
             variants={item}
             className="flex items-center gap-3 font-display text-[10px] font-medium tracking-[0.19em] uppercase sm:tracking-[0.3em] text-[#e6c27a] sm:text-sm"

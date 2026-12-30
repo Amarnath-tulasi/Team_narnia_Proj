@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { useReducedMotion } from './hooks/useEnvironment';
+import CabinetPage, { CabinetProvider } from './components/Cabinet';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SurpriseModal from './components/SurpriseModal';
@@ -30,18 +31,34 @@ function MultiverseApp() {
   const [modalItem, setModalItem] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
 
+  const request = useRef(0);
+  const [spinning, setSpinning] = useState(false);
+  const finishSpin = useCallback(() => setSpinning(false), []);
+  const closeModal = useCallback(() => {
+    request.current++;
+    setModalOpen(false);
+    setSpinning(false);
+  }, []);
+
   const handleSurprise = useCallback(async () => {
+    const id = ++request.current;
+    setModalItem(null);
+    setSpinning(true);
     setModalOpen(true);
     setModalLoading(true);
     try {
       const data = await getSurprise();
-      setModalItem(data);
+      if (id === request.current) {
+        setModalItem({ ...data, jackpot: data.kind !== 'fallback' && Math.random() < 0.3 });
+      }
     } finally {
-      setModalLoading(false);
+      if (id === request.current) setModalLoading(false);
     }
   }, []);
 
   const handleOpenSpotlight = useCallback((item) => {
+    request.current++;
+    setSpinning(false);
     setModalItem(item);
     setModalLoading(false);
     setModalOpen(true);
@@ -71,6 +88,7 @@ function MultiverseApp() {
             path="/"
             element={<HomePage onEnterWorld={handleEnterWorld} onSurprise={handleSurprise} />}
           />
+          <Route path="/cabinet" element={<CabinetPage />} />
           <Route path="/games" element={<PlayWorldPage onOpenSpotlight={handleOpenSpotlight} />} />
           <Route path="/learning" element={<LearnWorldPage />} />
           <Route
@@ -91,7 +109,9 @@ function MultiverseApp() {
         isOpen={modalOpen}
         item={modalItem}
         loading={modalLoading}
-        onClose={() => setModalOpen(false)}
+        onClose={closeModal}
+        spinning={spinning && !reduced && modalItem?.kind !== "fallback"}
+        onFinish={finishSpin}
         onReroll={handleSurprise}
         onEnterWorld={handleEnterWorld}
       />
@@ -106,7 +126,9 @@ export default function App() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <BrowserRouter>
-          <MultiverseApp />
+          <CabinetProvider>
+            <MultiverseApp />
+          </CabinetProvider>
         </BrowserRouter>
       </MotionConfig>
     </ThemeProvider>

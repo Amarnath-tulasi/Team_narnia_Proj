@@ -1,3 +1,4 @@
+import { SaveButton } from '../components/Cabinet';
 import WorldMark from '../components/WorldMark';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -173,80 +174,81 @@ export default function LearnWorldPage() {
               </div>
             </div>
           )) : topics.map((topic, i) => (
-            <motion.a
+            <motion.article
               key={`${topic.id}-${i}`}
-              href={`/topics/${topic.id}`}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.28) }}
-              aria-label={`Read article: ${topic.title}`}
-              className={`group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c27a] ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c27a] ${
                 isLight
                   ? 'bg-white border-[#181a20]/10 shadow-[0_6px_24px_rgba(24,26,32,0.05)] hover:border-[#9a7228]/45 hover:shadow-[0_14px_34px_rgba(24,26,32,0.09)]'
                   : 'bg-[#0e122b]/75 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.32)] hover:border-[#e6c27a]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]'
               }`}
             >
-              {/* Crisp Artwork Thumbnail */}
-              <div className="relative overflow-hidden">
-                <TopicVisual
-                  title={topic.title}
-                  categoryName={topic.category_name || activeCategoryObj?.name}
-                />
-              </div>
-
-              {/* Editorial Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <p
-                    className={`font-display text-[10px] font-medium tracking-[0.26em] uppercase ${
-                      isLight ? 'text-[#9a7228]' : 'text-[#e6c27a]/85'
-                    }`}
-                  >
-                    {String(i + 1).padStart(2, '0')} · {topic.category_name || activeCategoryObj?.name || 'Archive'}
-                  </p>
-                  <h3
-                    className={`mt-3 font-display text-lg leading-snug tracking-[0.03em] font-semibold transition-colors ${
-                      isLight
-                        ? 'text-[#181a20] group-hover:text-[#9a7228]'
-                        : 'text-[#f3f0ff] group-hover:text-[#e6c27a]'
-                    }`}
-                  >
-                    {topic.title}
-                  </h3>
-                  <p
-                    className={`mt-2.5 text-sm leading-relaxed line-clamp-2 ${
-                      isLight ? 'text-[#525663]' : 'text-[#9ba0be]'
-                    }`}
-                  >
-                    {topic.description}
-                  </p>
-                </div>
-
-                {/* Subtle Footer with Sliding Arrow */}
-                <div
-                  className={`mt-5 pt-4 border-t flex items-center justify-between ${
-                    isLight ? 'border-[#181a20]/8' : 'border-white/[0.08]'
-                  }`}
-                >
-                  <span
-                    className={`font-display text-[10px] font-medium tracking-[0.24em] uppercase transition-colors ${
-                      isLight
-                        ? 'text-[#343844] group-hover:text-[#9a7228]'
-                        : 'text-[#c9cbe0]/80 group-hover:text-[#e6c27a]'
-                    }`}
-                  >
-                    Read Article
-                  </span>
-                  <ArrowUpRight
-                    className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                      isLight
-                        ? 'text-[#626775] group-hover:text-[#9a7228]'
-                        : 'text-[#9ba0be] group-hover:text-[#e6c27a]'
-                    }`}
+              <SaveButton description={topic.description} compact world="learn" title={topic.title} url={`/topics/${topic.id}`} className="absolute top-3 right-3 z-10" />
+              <a href={`/topics/${topic.id}`} aria-label={`Read article: ${topic.title}`} className="flex flex-col flex-1 focus-visible:ring-2 focus-visible:ring-inset">
+                {/* Crisp Artwork Thumbnail */}
+                <div className="relative overflow-hidden">
+                  <TopicVisual
+                    title={topic.title}
+                    categoryName={topic.category_name || activeCategoryObj?.name}
                   />
                 </div>
-              </div>
-            </motion.a>
+
+                {/* Editorial Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <p
+                      className={`font-display text-[10px] font-medium tracking-[0.26em] uppercase ${
+                        isLight ? 'text-[#9a7228]' : 'text-[#e6c27a]/85'
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, '0')} · {topic.category_name || activeCategoryObj?.name || 'Archive'}
+                    </p>
+                    <h3
+                      className={`mt-3 font-display text-lg leading-snug tracking-[0.03em] font-semibold transition-colors ${
+                        isLight
+                          ? 'text-[#181a20] group-hover:text-[#9a7228]'
+                          : 'text-[#f3f0ff] group-hover:text-[#e6c27a]'
+                      }`}
+                    >
+                      {topic.title}
+                    </h3>
+                    <p
+                      className={`mt-2.5 text-sm leading-relaxed line-clamp-2 ${
+                        isLight ? 'text-[#525663]' : 'text-[#9ba0be]'
+                      }`}
+                    >
+                      {topic.description}
+                    </p>
+                  </div>
+
+                  {/* Subtle Footer with Sliding Arrow */}
+                  <div
+                    className={`mt-5 pt-4 border-t flex items-center justify-between ${
+                      isLight ? 'border-[#181a20]/8' : 'border-white/[0.08]'
+                    }`}
+                  >
+                    <span
+                      className={`font-display text-[10px] font-medium tracking-[0.24em] uppercase transition-colors ${
+                        isLight
+                          ? 'text-[#343844] group-hover:text-[#9a7228]'
+                          : 'text-[#c9cbe0]/80 group-hover:text-[#e6c27a]'
+                      }`}
+                    >
+                      Read Article
+                    </span>
+                    <ArrowUpRight
+                      className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                        isLight
+                          ? 'text-[#626775] group-hover:text-[#9a7228]'
+                          : 'text-[#9ba0be] group-hover:text-[#e6c27a]'
+                      }`}
+                    />
+                  </div>
+                </div>
+              </a>
+            </motion.article>
           ))}
         </div>
       </div>

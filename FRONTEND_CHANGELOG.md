@@ -1,5 +1,41 @@
 # The Curiosity Machine — Frontend Changelog
 
+## Current frontend — The Curiosity Machine
+
+See the [setup guide](./FRONTEND_SETUP.md) for launch commands, artwork paths and manual checks.
+
+### Branding and artwork
+
+- Renamed Vismayora to The Curiosity Machine across the navigation, footer, hero, browser title, favicon and npm package. Existing visitors keep their saved theme.
+- Replaced the castle and floating islands with an inventor’s workshop and four illustrated inventions. Light mode preserves the artwork’s colours and puts the pale gradient behind the headline. On phones the artwork sits above the text.
+- Renamed the four destinations **Clockwork Arcade**, **Curiosity Archive**, **Invention Lab** and **Discovery Deck**. Learn now uses **The Curiosity Files**, **Show All Topics** and **Back to the Machine**.
+- Renamed **Rift** to **Surprise Me**. Removed public API, database and Gemini status indicators from the footer and dropped the startup status request.
+
+### World navigation and loading
+
+- Replaced the warp tunnel and animated traveller with a 1.35-second Canvas 2D mechanical iris. The blades close around a brass gear, navigation happens while the screen is covered, and world-coloured sparks accompany the reveal.
+- Switched the active hero and floating artwork effects to CSS and Framer Motion. The production build no longer ships the previous 820 kB Three.js chunk. Older scene files and dependencies remain in the repository.
+- Added loading skeletons to React and Flask topic generation. Changing categories invalidates pending results in React. Flask restores the previous cards if generation fails.
+- Reduced motion skips the iris and reel sequence and turns off floating artwork and skeleton pulsing.
+
+### Mechanical Surprise Me
+
+- Three reels spin while the app requests a discovery from `/api/surprise` or selects one from bundled data. The middle reel always matches the selected world.
+- Each spin independently has a 70% chance of three distinct symbols and a 30% chance of three matching symbols. The latter reveals **Curiosity Jackpot** with golden sparks. The odds affect presentation only.
+- **Spin Again** starts a new selection. Closing the dialog invalidates pending responses. Results can be opened or saved directly to the Cabinet.
+
+### My Curiosity Cabinet
+
+- Added `/cabinet` to desktop and mobile navigation with a saved-item count. Bookmark buttons are available on all four worlds’ cards and discovery results.
+- Each world has a wooden drawer. Opening a drawer shows one illustrated flashcard at a time with its title, available description, item count, open link and removal control. Previous and Next buttons and arrow keys move through the cards.
+- Fixed drawers reopening on return. All drawers start closed on each visit. Bookmarks persist by URL in browser storage and sync across tabs on the same origin.
+
+---
+
+## Earlier frontend history
+
+Sections 1–15 describe previous iterations. Their component lists, artwork, dependencies and open issues reflect the project at the time.
+
 ## 1. Project Overview
 
 **The Curiosity Machine** is a cinematic multiverse web experience built to cure boredom across four distinct dimensions: **Play**, **Learn**, **Experiment**, and **Explore**.

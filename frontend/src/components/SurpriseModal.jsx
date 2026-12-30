@@ -1,3 +1,5 @@
+import SurpriseReels, { discoveryWorld } from './SurpriseReels';
+import { SaveButton } from './Cabinet';
 import { WORLDS } from '../data/worlds';
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -16,7 +18,7 @@ const ACCENT_STYLES = {
   bronze: { color: '#3df5c4', glow: 'rgba(61,245,196,0.42)', label: 'Discovery Deck' },
 };
 
-export default function SurpriseModal({ isOpen, item, loading, onClose, onEnterWorld, onReroll }) {
+export default function SurpriseModal({ isOpen, item, loading, spinning, onFinish, onClose, onEnterWorld, onReroll }) {
   const navigate = useNavigate();
   const { theme: colorMode } = useTheme();
   const isLight = colorMode === 'light';
@@ -71,98 +73,96 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onEnterW
             exit={{ opacity: 0, scale: 0.92, y: 12 }}
             transition={{ type: 'spring', stiffness: 280, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-lg rounded-3xl p-7 sm:p-8 border overflow-hidden ${
+            className={spinning ? "relative w-full max-w-md" : `relative w-full max-w-lg max-h-[90svh] overflow-y-auto rounded-3xl p-6 sm:p-8 border ${
               isLight
                 ? 'bg-gradient-to-b from-[#ffffff] via-[#faf8f4] to-[#f2eee6] border-[#9a7228]/25 text-[#181a20]'
                 : 'bg-gradient-to-b from-[#130f31]/95 via-[#0b0d24]/95 to-[#070817]/95 border-white/15'
             }`}
-            style={{
+            style={spinning ? undefined : {
               boxShadow: isLight
                 ? '0 28px 70px rgba(24, 26, 32, 0.16), 0 4px 16px rgba(154, 114, 40, 0.08)'
                 : `0 0 80px ${theme.glow}, 0 28px 80px rgba(0,0,0,0.8)`,
             }}
           >
-            {/* Rotating halo glow */}
-            <div
-              className="pointer-events-none absolute -top-28 -right-24 w-64 h-64 rounded-full blur-3xl opacity-45"
-              style={{ background: theme.color }}
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 -left-20 w-52 h-52 rounded-full blur-3xl opacity-25"
-              style={{ background: '#4cc9ff' }}
-            />
-
             <button
               type="button"
               onClick={onClose}
               aria-label="Close portal discovery"
-              className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
+              autoFocus
+              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/20 hover:bg-black/35 transition-colors"
+              style={{ color: spinning || !isLight ? "#fff" : "#171326" }}
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="relative flex flex-wrap items-center gap-2 mb-5 pr-8">
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase border"
-                style={{
-                  color: theme.color,
-                  borderColor: `${theme.color}66`,
-                  background: `${theme.color}1a`,
-                }}
-              >
-                <Sparkles className="w-3 h-3" />
-                {loading ? 'Surprise Me' : item?.label || theme.label}
-              </span>
-              {!loading && item?.category && (
-                <span className="px-3 py-1 rounded-full text-[11px] tracking-[0.12em] uppercase text-slate-300 border border-white/10 bg-white/5">
-                  {item.category}
-                </span>
-              )}
-            </div>
-
-            {loading ? (
-              <div role="status" className="relative space-y-4">
-                <p id="portal-relic-title" className="font-display">Finding your surprise...</p>
-                <div className="skeleton h-8 w-4/5" />
-                <div className="skeleton h-4" />
-                <div className="skeleton h-4 w-2/3" />
-              </div>
-            ) : (
-              <div className="relative">
-                <h2
-                  id="portal-relic-title"
-                  className="font-display text-2xl sm:text-3xl font-semibold tracking-wide text-white leading-tight"
+            {spinning ? <SurpriseReels item={item} onFinish={onFinish} /> : <>
+              <div className="relative flex flex-wrap items-center gap-2 mb-5 pr-8">
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase border"
+                  style={{
+                    color: theme.color,
+                    borderColor: `${theme.color}66`,
+                    background: `${theme.color}1a`,
+                  }}
                 >
-                  {item?.title || 'Unexpected Discovery'}
-                </h2>
-                <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
-                  {item?.description}
-                </p>
-
-                <div className="mt-7 flex flex-col sm:flex-row gap-3">
-                  <button
-                    type="button"
-                    onClick={handleOpen}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs tracking-[0.18em] uppercase font-bold text-[#06081a] transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
-                    style={{
-                      background: `linear-gradient(120deg, ${theme.color}, #eef2ff)`,
-                      boxShadow: `0 0 28px ${theme.glow}`,
-                    }}
-                  >
-                    {item?.action_text || 'Enter Portal'}
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onReroll}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs tracking-[0.16em] uppercase font-semibold text-slate-100 border border-white/20 bg-white/5 hover:bg-white/12 transition-colors"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    Spin Again
-                  </button>
-                </div>
+                  <Sparkles className="w-3 h-3" />
+                  {loading ? 'Surprise Me' : item?.label || theme.label}
+                </span>
+                {!loading && item?.category && (
+                  <span className="px-3 py-1 rounded-full text-[11px] tracking-[0.12em] uppercase text-slate-300 border border-white/10 bg-white/5">
+                    {item.category}
+                  </span>
+                )}
               </div>
-            )}
+
+              {loading ? (
+                <div role="status" className="relative space-y-4">
+                  <p id="portal-relic-title" className="font-display">Finding your surprise...</p>
+                  <div className="skeleton h-8 w-4/5" />
+                  <div className="skeleton h-4" />
+                  <div className="skeleton h-4 w-2/3" />
+                </div>
+              ) : (
+                <div className="relative">
+                  {item?.jackpot && <p className="mb-2 font-display text-sm tracking-widest text-[var(--gold)]">✦ Curiosity Jackpot ✦</p>}
+                  <h2
+                    id="portal-relic-title"
+                    className="font-display text-2xl sm:text-3xl font-semibold tracking-wide text-white leading-tight"
+                  >
+                    {item?.title || 'Unexpected Discovery'}
+                  </h2>
+                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+                    {item?.description}
+                  </p>
+
+                  {item?.url && item.kind !== "fallback" && (
+                    <SaveButton description={item.description} world={discoveryWorld(item)} url={item.articleUrl || item.url} title={item.title} className="mt-5" />
+                  )}
+                  <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="button"
+                      onClick={handleOpen}
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs tracking-[0.18em] uppercase font-bold text-[#06081a] transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                      style={{
+                        background: `linear-gradient(120deg, ${theme.color}, #eef2ff)`,
+                        boxShadow: `0 0 28px ${theme.glow}`,
+                      }}
+                    >
+                      {item?.action_text || 'Enter Portal'}
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onReroll}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs tracking-[0.16em] uppercase font-semibold text-slate-100 border border-white/20 bg-white/5 hover:bg-white/12 transition-colors"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      Spin Again
+                    </button>
+                  </div>
+                </div>
+              )}
+            </>}
           </motion.div>
         </motion.div>
       )}

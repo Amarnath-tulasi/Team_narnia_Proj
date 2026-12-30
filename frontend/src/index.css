@@ -263,14 +263,14 @@ html[data-theme='light'] .hero-title-glow {
   text-shadow: 0 1px 16px rgba(250, 248, 244, 0.92);
 }
 
-/* Restyle the hero artwork into a soft, airy daylight gallery tone */
+/* Preserve the workshop colours. Keep the pale backdrop behind the copy. */
 html[data-theme='light'] .hero-art-img {
-  filter: brightness(1.16) contrast(0.9) saturate(0.68) sepia(0.08);
+  filter: none;
+  animation: none;
 }
 
 html[data-theme='light'] .hero-fog-layer {
-  opacity: 0.25 !important;
-  filter: brightness(2) saturate(0.35);
+  display: none;
 }
 
 /* Warm alabaster readability scrims over hero image in Light Mode */
@@ -280,29 +280,36 @@ html[data-theme='light'] .hero-scrim-light {
   background: linear-gradient(
     90deg,
     #faf8f4 0%,
-    rgba(250, 248, 244, 0.95) 36%,
-    rgba(250, 248, 244, 0.58) 58%,
-    rgba(250, 248, 244, 0.1) 80%,
-    transparent 100%
+    rgba(250, 248, 244, 0.94) 35%,
+    rgba(250, 248, 244, 0.76) 44%,
+    transparent 59%
   ) !important;
 }
 
 html[data-theme='light'] .hero-fade-bottom {
   display: block !important;
   opacity: 1 !important;
-  background: linear-gradient(to top, #faf8f4 0%, rgba(250, 248, 244, 0.72) 46%, transparent 100%) !important;
+  height: 9%;
+  background: linear-gradient(to top, #faf8f4, transparent) !important;
 }
 
 html[data-theme='light'] .hero-fade-top {
   display: block !important;
   opacity: 1 !important;
-  background: linear-gradient(to bottom, rgba(250, 248, 244, 0.94), transparent) !important;
+  height: 5rem;
+  background: linear-gradient(to bottom, rgba(250, 248, 244, 0.62), transparent) !important;
+}
+
+@media (min-width: 768px) {
+  html[data-theme='light'] .workshop-copy { max-width: min(43vw, 35rem); }
+  html[data-theme='light'] .workshop-copy .hero-title-glow { font-size: min(9.1vw, 8rem); }
+  html[data-theme='light'] .workshop-copy h1 span + span { font-size: min(3vw, 2.5rem); }
 }
 
 @media (max-width: 767px) {
   .workshop-scene { top: 3.5rem; bottom: auto; height: max(20rem, 48svh); }
   .hero-scrim-light, html[data-theme="light"] .hero-scrim-light {
-    background: linear-gradient(to bottom, transparent max(14rem, 34svh), var(--bg) max(23rem, 52svh)) !important;
+    background: linear-gradient(to bottom, transparent max(17rem, 40svh), var(--bg) max(22rem, 50svh)) !important;
   }
 }
 

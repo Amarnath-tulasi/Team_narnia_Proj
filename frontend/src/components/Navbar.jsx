@@ -1,3 +1,4 @@
+import { CabinetLink } from './Cabinet';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -54,7 +55,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
           <CuriosityMachineLogo />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-3 whitespace-nowrap xl:gap-9">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-3 whitespace-nowrap xl:gap-5">
           <Link
             to="/"
             className={`font-display text-[11px] xl:text-xs tracking-[0.18em] xl:tracking-[0.28em] uppercase transition-colors duration-300 ${
@@ -80,6 +81,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
             );
           })}
 
+          <CabinetLink />
           <button
             type="button"
             onClick={onSurprise}
@@ -159,6 +161,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
                 </button>
               );
             })}
+            <CabinetLink mobile />
             <button
               type="button"
               onClick={() => {

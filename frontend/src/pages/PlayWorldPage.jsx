@@ -1,3 +1,4 @@
+import { SaveButton } from '../components/Cabinet';
 import WorldMark from '../components/WorldMark';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -152,7 +153,7 @@ export default function PlayWorldPage({ onOpenSpotlight }) {
                   )}
                 </div>
 
-                {/* Inset Console Display Screen */}
+                <SaveButton description={game.description} compact world="play" title={game.name} url={game.url} className="absolute top-14 right-6 z-10" />
                 <a
                   href={game.url}
                   target="_blank"

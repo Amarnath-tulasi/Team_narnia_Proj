@@ -145,6 +145,7 @@ export async function getSurprise() {
     })),
     ...FALLBACK_TOPICS.map((t) => ({
       kind: 'topic',
+      articleUrl: `/topics/${t.id}`,
       label: 'Learn · Curiosity Archive',
       accent: 'learn',
       title: t.title,
