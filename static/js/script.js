@@ -165,6 +165,9 @@
       const labelSpan = generateBtn.querySelector(".btn-label");
       const originalText = labelSpan ? labelSpan.textContent : generateBtn.textContent;
 
+      const previous = Array.from(topicsGrid.childNodes);
+      topicsGrid.setAttribute("aria-busy", "true");
+      topicsGrid.innerHTML = '<div class="item-card topic-skeleton" aria-hidden="true"></div>'.repeat(5);
       generateBtn.disabled = true;
       if (labelSpan) labelSpan.textContent = "Generating...";
 
@@ -203,6 +206,8 @@
       } catch (err) {
         console.error("Failed to generate topics:", err);
       } finally {
+        if (topicsGrid.querySelector(".topic-skeleton")) topicsGrid.replaceChildren(...previous);
+        topicsGrid.removeAttribute("aria-busy");
         generateBtn.disabled = false;
         if (labelSpan) labelSpan.textContent = originalText;
       }

@@ -1,0 +1,37 @@
+.world-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  background: #10102b;
+  box-shadow: inset 0 0 14px color-mix(in srgb, currentColor 24%, transparent);
+}
+.mark-play { border-radius: 16%; }
+.mark-learn { border-radius: 50% 50% 8% 8%; }
+.mark-experiment { border-radius: 65% 28%; }
+.mark-explore { border-radius: 50%; }
+
+.portal-transition-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 70;
+  touch-action: none;
+}
+.skeleton {
+  background: #a59abb30;
+  border-radius: .6rem;
+  animation: thinking 1.4s ease-in-out infinite alternate;
+}
+@keyframes thinking { to { opacity: .38; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-island { animation: island-bob var(--float-period) ease-in-out infinite alternate; }
+  @keyframes island-bob { to { translate: 0 -12px; rotate: 1deg; } }
+}

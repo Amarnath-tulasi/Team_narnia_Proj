@@ -1,4 +1,4 @@
-// Unique symbolic visual banners for every browser game in VISMAYORA's Gaming Dimension.
+// Unique symbolic visual banners for every browser game in The Curiosity Machine's Gaming Dimension.
 // If the backend ever supplies a non-empty game.image_url, that image is rendered instead.
 
 function TileGrid2048() {

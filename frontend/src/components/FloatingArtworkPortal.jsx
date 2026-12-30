@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import { useEffect, useState } from 'react';
+import { useReducedMotion } from '../hooks/useEnvironment';
 
 /**
  * Checks a prioritized list of candidate artwork URLs (preferring transparent PNG/WebP)
@@ -40,7 +40,7 @@ export function useResolvedArtwork(candidates) {
 }
 
 /**
- * Reusable GSAP-powered floating fantasy island showcase container.
+ * Reusable illustration showcase container.
  * Uses CSS masks, glowing atmospheric halos, edge particle drift, and mouse-driven
  * parallax instead of low-poly 3D cones/cylinders.
  */
@@ -52,35 +52,14 @@ export default function FloatingArtworkPortal({
   onSelect,
   index = 0,
 }) {
-  const floatRef = useRef(null);
+  const reduced = useReducedMotion();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, px: 0, py: 0 });
   const artworkSrc = useResolvedArtwork(world.artCandidates);
   const isRasterMask = artworkSrc && artworkSrc.endsWith('.jpg');
   const dimmed = anyHovered && !isHovered;
 
-  // GSAP continuous organic floating motion (gentle bob + subtle breathing tilt)
-  useEffect(() => {
-    if (!floatRef.current) return;
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    const tl = gsap.to(floatRef.current, {
-      y: index % 2 === 0 ? -14 : -10,
-      rotation: index % 2 === 0 ? 1.2 : -1.2,
-      duration: 3.6 + index * 0.45,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: index * 0.35,
-    });
-
-    return () => tl.kill();
-  }, [index]);
-
   const handleMouseMove = (e) => {
+    if (reduced) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -105,7 +84,7 @@ export default function FloatingArtworkPortal({
         onClick={() => onSelect(world)}
         className="group relative w-full text-center flex flex-col items-center py-6 px-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c27a]"
         style={{
-          transform: isHovered
+          transform: isHovered && !reduced
             ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.06)`
             : 'rotateX(0deg) rotateY(0deg) scale(1)',
           transition: 'transform 220ms ease-out',
@@ -157,18 +136,18 @@ export default function FloatingArtworkPortal({
             <circle cx="256" cy="92" r="2.4" fill="#f5f3ff" />
           </svg>
 
-          {/* Island Artwork Layer (GSAP floating + parallax) */}
+          {/* Island Artwork Layer (CSS floating + parallax) */}
           <div
-            ref={floatRef}
-            className="relative w-[92%] h-[92%] flex items-center justify-center will-change-transform"
+            className="floating-island relative w-[92%] h-[92%] flex items-center justify-center will-change-transform"
             style={{
+              '--float-period': (3.6 + index * 0.45) + 's',
               transform: `translate3d(${tilt.px * 0.55}px, ${tilt.py * 0.55}px, 24px)`,
             }}
           >
             {artworkSrc ? (
               <img
                 src={artworkSrc}
-                alt={`${world.name} — ${world.realm} floating fantasy island`}
+                alt={`${world.name} — ${world.realm} illustration`}
                 className={`island-artwork w-full h-full object-contain transition-all duration-500 ${
                   isRasterMask ? 'scale-[1.12] object-cover mask-island mix-blend-lighten' : ''
                 } ${isHovered ? 'brightness-115 scale-[1.16]' : 'brightness-95'}`}

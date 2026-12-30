@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { useReducedMotion } from './hooks/useEnvironment';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SurpriseModal from './components/SurpriseModal';
@@ -8,7 +10,7 @@ import HomePage from './pages/HomePage';
 import PlayWorldPage from './pages/PlayWorldPage';
 import LearnWorldPage from './pages/LearnWorldPage';
 import DiscoveryWorldPage from './pages/DiscoveryWorldPage';
-import { getStatus, getSurprise } from './services/api';
+import { getSurprise } from './services/api';
 import { ThemeProvider } from './context/ThemeContext';
 
 function ScrollToTop() {
@@ -21,16 +23,12 @@ function ScrollToTop() {
 
 function MultiverseApp() {
   const navigate = useNavigate();
-  const [status, setStatus] = useState({ live: false, database: 'preview', gemini_configured: false });
+  const reduced = useReducedMotion();
   const [transitionWorld, setTransitionWorld] = useState(null);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalItem, setModalItem] = useState(null);
   const [modalLoading, setModalLoading] = useState(false);
-
-  useEffect(() => {
-    getStatus().then(setStatus);
-  }, []);
 
   const handleSurprise = useCallback(async () => {
     setModalOpen(true);
@@ -52,13 +50,10 @@ function MultiverseApp() {
   const handleEnterWorld = useCallback(
     (world) => {
       if (!world || transitionWorld) return;
-      setTransitionWorld(world);
-      // Route right at peak portal flash while the overlay fades out smoothly
-      window.setTimeout(() => {
-        navigate(world.route);
-      }, 640);
+      if (reduced) navigate(world.route);
+      else setTransitionWorld(world);
     },
-    [navigate, transitionWorld]
+    [navigate, reduced, transitionWorld]
   );
 
   const handleTransitionComplete = useCallback(() => {
@@ -90,7 +85,7 @@ function MultiverseApp() {
         </Routes>
       </main>
 
-      <Footer status={status} />
+      <Footer onEnterWorld={handleEnterWorld} />
 
       <SurpriseModal
         isOpen={modalOpen}
@@ -98,9 +93,10 @@ function MultiverseApp() {
         loading={modalLoading}
         onClose={() => setModalOpen(false)}
         onReroll={handleSurprise}
+        onEnterWorld={handleEnterWorld}
       />
 
-      <PortalTransition world={transitionWorld} onComplete={handleTransitionComplete} />
+      <PortalTransition world={transitionWorld} reduced={reduced} onComplete={handleTransitionComplete} />
     </div>
   );
 }
@@ -108,9 +104,11 @@ function MultiverseApp() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <MultiverseApp />
-      </BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <MultiverseApp />
+        </BrowserRouter>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

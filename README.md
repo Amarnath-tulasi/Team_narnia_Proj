@@ -1,8 +1,8 @@
-# Digital Discovery Platform (Working Title: The Curiosity Machine)
+# The Curiosity Machine
 
 A Flask + MySQL + Gemini AI web platform built to cure boredom with instant browser games, AI-powered knowledge rabbit holes, interactive experiments, and unexpected corners of the internet.
 
-> **Note:** The platform name is fully configurable via `APP_NAME` and `APP_TAGLINE` in `.env` so you can rebrand it anytime without touching code.
+> **Note:** The Flask app name and tagline are configurable via `APP_NAME` and `APP_TAGLINE` in `.env`.
 
 ## Features
 

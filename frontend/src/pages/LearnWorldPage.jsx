@@ -1,15 +1,19 @@
-import { useEffect, useState } from 'react';
+import WorldMark from '../components/WorldMark';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, BookOpen, Dices, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Dices, Sparkles } from 'lucide-react';
 import { generateTopics } from '../services/api';
 import { FALLBACK_TOPICS, LEARNING_CATEGORIES } from '../data/fallbackData';
 import { WORLD_MAP } from '../data/worlds';
 import TopicVisual from '../components/TopicVisual';
+import { useTheme } from '../context/ThemeContext';
 
 const world = WORLD_MAP.learn;
 
 export default function LearnWorldPage() {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = Number(searchParams.get('category')) || null;
   const [selectedCat, setSelectedCat] = useState(initialCat);
@@ -20,8 +24,12 @@ export default function LearnWorldPage() {
   );
   const [source, setSource] = useState('curated');
   const [generating, setGenerating] = useState(false);
+  const requestId = useRef(0);
 
   useEffect(() => {
+    requestId.current++;
+    setGenerating(false);
+    setSource('curated');
     const paramCat = Number(searchParams.get('category')) || null;
     setSelectedCat(paramCat);
     setTopics(
@@ -38,16 +46,18 @@ export default function LearnWorldPage() {
   };
 
   const handleGenerate = async () => {
+    const id = ++requestId.current;
     const targetCat = selectedCat || LEARNING_CATEGORIES[0].id;
     setGenerating(true);
     try {
       const data = await generateTopics(targetCat, 5);
+      if (id !== requestId.current) return;
       if (Array.isArray(data.topics) && data.topics.length) {
         setTopics(data.topics);
         setSource(data.source || 'curated');
       }
     } finally {
-      setGenerating(false);
+      if (id === requestId.current) setGenerating(false);
     }
   };
 
@@ -67,15 +77,16 @@ export default function LearnWorldPage() {
           to="/"
           className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] uppercase text-amber-200/80 hover:text-white transition-colors mb-8"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Return to Multiverse
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to the Machine
         </Link>
 
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-amber-200/15">
           <div className="max-w-2xl">
-            <span className="font-display text-[11px] tracking-[0.42em] uppercase text-[#e6c27a]">
+            <span className="flex items-center gap-3 font-display text-[11px] tracking-[0.26em] uppercase" style={{ color: "var(--world-" + world.id + ")" }}>
+              <WorldMark world={world} />
               WORLD {world.number} · {world.realm}
             </span>
-            <h1 className="mt-4 font-display text-4xl sm:text-6xl font-medium uppercase tracking-[0.14em] text-[#f3f0ff] hero-title-glow">
+            <h1 className="mt-4 font-display text-[clamp(1.5rem,7vw,2.25rem)] sm:text-6xl font-medium uppercase tracking-[0.14em] text-[#f3f0ff] hero-title-glow">
               {world.name}
             </h1>
             <p className="mt-3 font-serif italic text-xl sm:text-2xl text-[#b6bad3] leading-relaxed">
@@ -90,14 +101,14 @@ export default function LearnWorldPage() {
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-display text-xs tracking-[0.2em] uppercase font-medium text-[#080a18] bg-[#e6c27a] hover:bg-[#f0d394] disabled:opacity-60 transition-colors"
             >
               <Sparkles className="w-4 h-4" />
-              {generating ? 'Summoning...' : 'Generate Fresh Topics'}
+              {generating ? 'Finding new topics...' : 'Generate Fresh Topics'}
             </button>
             <a
               href="/topics/random"
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-display text-xs tracking-[0.2em] uppercase font-medium text-[#e6c27a] border border-[#e6c27a]/40 hover:border-[#e6c27a] transition-colors"
             >
               <Dices className="w-4 h-4" />
-              Random Rabbit Hole
+              Surprise Me with a Topic
             </a>
           </div>
         </header>
@@ -131,10 +142,10 @@ export default function LearnWorldPage() {
         <div className="mt-10 flex items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl tracking-[0.1em] text-white">
-              {activeCategoryObj ? activeCategoryObj.name : 'All Manuscripts & Rabbit Holes'}
+              {activeCategoryObj ? activeCategoryObj.name : 'The Curiosity Files'}
             </h2>
             <p className="text-xs font-mono tracking-[0.18em] uppercase text-amber-200/75 mt-1">
-              {source === 'gemini' ? '✦ Generated Live by Gemini AI' : '✦ Celestial Curated Archive'}
+              {source === 'gemini' ? '✦ Generated Live by Gemini AI' : '✦ Pick a topic to investigate'}
             </p>
           </div>
           {selectedCat && (
@@ -143,41 +154,99 @@ export default function LearnWorldPage() {
               onClick={() => handleSelectCategory(null)}
               className="text-xs font-mono tracking-[0.16em] uppercase text-slate-300 hover:text-amber-200 transition-colors"
             >
-              Show All Realms
+              Show All Topics
             </button>
           )}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {topics.map((topic, i) => (
-            <motion.article
+        {/* Minimal Editorial Archive Cards */}
+        <p role="status" className="sr-only">{generating ? 'Generating topics' : ''}</p>
+        <div aria-busy={generating} className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {generating ? Array.from({ length: 5 }, (_, i) => (
+            <div key={i} aria-hidden="true" className="rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+              <div className="skeleton h-44" />
+              <div className="p-6 space-y-4">
+                <div className="skeleton h-3 w-1/3" />
+                <div className="skeleton h-7 w-4/5" />
+                <div className="skeleton h-4" />
+                <div className="skeleton h-4 w-2/3" />
+              </div>
+            </div>
+          )) : topics.map((topic, i) => (
+            <motion.a
               key={`${topic.id}-${i}`}
+              href={`/topics/${topic.id}`}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.3) }}
-              className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-amber-200/15 bg-gradient-to-b from-[#131a3d]/80 to-[#080d22]/85 hover:border-amber-300/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_46px_rgba(244,201,107,0.16)]"
+              transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.28) }}
+              aria-label={`Read article: ${topic.title}`}
+              className={`group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e6c27a] ${
+                isLight
+                  ? 'bg-white border-[#181a20]/10 shadow-[0_6px_24px_rgba(24,26,32,0.05)] hover:border-[#9a7228]/45 hover:shadow-[0_14px_34px_rgba(24,26,32,0.09)]'
+                  : 'bg-[#0e122b]/75 border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.32)] hover:border-[#e6c27a]/45 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]'
+              }`}
             >
-              <a href={`/topics/${topic.id}`} aria-label={`Open ${topic.title}`} className="relative block focus:outline-none">
-                <TopicVisual title={topic.title} categoryName={topic.category_name || activeCategoryObj?.name} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080a18]/55 via-transparent to-transparent" />
-                <span className="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center bg-[#e6c27a] border border-white/35 text-[#080a18] shadow-[0_0_20px_rgba(230,194,122,0.55)] transition-all duration-300 group-hover:scale-110">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </a>
-
-              <div className="flex-1 flex flex-col p-6">
-                <span className="self-start inline-flex items-center gap-1.5 text-[10px] font-mono tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-amber-300/12 text-amber-200 border border-amber-300/25">
-                  <BookOpen className="w-3 h-3" />
-                  {topic.category_name || activeCategoryObj?.name || 'Knowledge'}
-                </span>
-                <h3 className="mt-4 font-display text-xl tracking-[0.05em] font-semibold text-white group-hover:text-amber-100 transition-colors">
-                  {topic.title}
-                </h3>
-                <p className="mt-2.5 text-sm text-slate-300/90 leading-relaxed">
-                  {topic.description}
-                </p>
+              {/* Crisp Artwork Thumbnail */}
+              <div className="relative overflow-hidden">
+                <TopicVisual
+                  title={topic.title}
+                  categoryName={topic.category_name || activeCategoryObj?.name}
+                />
               </div>
-            </motion.article>
+
+              {/* Editorial Card Body */}
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <p
+                    className={`font-display text-[10px] font-medium tracking-[0.26em] uppercase ${
+                      isLight ? 'text-[#9a7228]' : 'text-[#e6c27a]/85'
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, '0')} · {topic.category_name || activeCategoryObj?.name || 'Archive'}
+                  </p>
+                  <h3
+                    className={`mt-3 font-display text-lg leading-snug tracking-[0.03em] font-semibold transition-colors ${
+                      isLight
+                        ? 'text-[#181a20] group-hover:text-[#9a7228]'
+                        : 'text-[#f3f0ff] group-hover:text-[#e6c27a]'
+                    }`}
+                  >
+                    {topic.title}
+                  </h3>
+                  <p
+                    className={`mt-2.5 text-sm leading-relaxed line-clamp-2 ${
+                      isLight ? 'text-[#525663]' : 'text-[#9ba0be]'
+                    }`}
+                  >
+                    {topic.description}
+                  </p>
+                </div>
+
+                {/* Subtle Footer with Sliding Arrow */}
+                <div
+                  className={`mt-5 pt-4 border-t flex items-center justify-between ${
+                    isLight ? 'border-[#181a20]/8' : 'border-white/[0.08]'
+                  }`}
+                >
+                  <span
+                    className={`font-display text-[10px] font-medium tracking-[0.24em] uppercase transition-colors ${
+                      isLight
+                        ? 'text-[#343844] group-hover:text-[#9a7228]'
+                        : 'text-[#c9cbe0]/80 group-hover:text-[#e6c27a]'
+                    }`}
+                  >
+                    Read Article
+                  </span>
+                  <ArrowUpRight
+                    className={`w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                      isLight
+                        ? 'text-[#626775] group-hover:text-[#9a7228]'
+                        : 'text-[#9ba0be] group-hover:text-[#e6c27a]'
+                    }`}
+                  />
+                </div>
+              </div>
+            </motion.a>
           ))}
         </div>
       </div>

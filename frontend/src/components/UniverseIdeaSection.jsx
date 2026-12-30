@@ -2,13 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { WORLDS } from '../data/worlds';
 
-const WORLD_ART = {
-  play: '/art/world-play.jpg',
-  learn: '/art/world-learn.jpg',
-  experiment: '/art/world-experiment.jpg',
-  explore: '/art/world-explore.jpg',
-};
-
 export default function UniverseIdeaSection({ onEnterWorld }) {
   const [hoveredId, setHoveredId] = useState(null);
   const paused = Boolean(hoveredId);
@@ -126,8 +119,8 @@ export default function UniverseIdeaSection({ onEnterWorld }) {
                     'conic-gradient(from 0deg, transparent, rgba(255,255,255,0.85), transparent 28%, rgba(103,232,249,0.7), transparent 62%, rgba(253,230,138,0.65), transparent)',
                 }}
               />
-              <span className="relative font-display text-[9px] sm:text-[10px] tracking-[0.34em] uppercase font-bold text-[#1f0c40] drop-shadow-[0_0_8px_rgba(255,255,255,0.9)]">
-                VISMAYORA
+              <span className="relative font-display text-[9px] sm:text-[10px] tracking-[0.12em] text-center leading-tight uppercase font-bold text-[#1f0c40] drop-shadow-[0_0_8px_rgba(255,255,255,0.9)]">
+                The<br />Curiosity<br />Machine
               </span>
             </div>
           </div>
@@ -181,9 +174,9 @@ export default function UniverseIdeaSection({ onEnterWorld }) {
                         }}
                       >
                         <img
-                          src={WORLD_ART[world.id]}
+                          src={world.artCandidates[0]}
                           alt={`${world.name} world`}
-                          className="w-full h-full object-cover scale-110"
+                          className="w-full h-full object-cover"
                         />
                       </div>
 
@@ -216,18 +209,18 @@ export default function UniverseIdeaSection({ onEnterWorld }) {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: 'easeOut' }}
         >
-          <p className="font-display text-xs tracking-[0.5em] text-[#e6c27a]">THE IDEA</p>
+          <p className="font-display text-xs tracking-[0.5em] text-[#e6c27a]">HOW IT WORKS</p>
           <h2
             id="idea-heading"
             className="mt-5 font-display text-4xl font-semibold uppercase leading-[1.1] tracking-[0.1em] text-[#f3f0ff] sm:text-5xl"
           >
-            A universe of curiosity
+            Inside the Machine
           </h2>
           <p className="mt-6 font-serif text-2xl italic leading-snug text-[#f3f0ff]/92 sm:text-3xl">
-            Step beyond the ordinary. Discover something unexpected.
+            What are you curious about today?
           </p>
           <p className="mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#9ba0be]">
-            VISMAYORA is where boredom goes to disappear. One central world, four dimensions orbiting around it, and no map. Wander into a game you finish in a minute, a mystery that keeps you up all night, an experiment that shouldn&apos;t work, or a corner of the internet you never knew was there.
+            Choose a world to start exploring. For a random pick from all four, press Surprise Me. You might get a one-minute puzzle, a mystery about space, a sound experiment or a website you never knew existed.
           </p>
 
           <dl className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">

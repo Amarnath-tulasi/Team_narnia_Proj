@@ -1,4 +1,4 @@
-# VISMAYORA — Frontend Setup Guide
+# The Curiosity Machine — Frontend Setup Guide
 
 This guide covers installing, running, and building the standalone React + Vite + Three.js (`@react-three/fiber`) frontend located in [`frontend/`](./frontend/) alongside the untouched Flask backend.
 

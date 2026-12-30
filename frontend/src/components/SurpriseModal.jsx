@@ -1,3 +1,4 @@
+import { WORLDS } from '../data/worlds';
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, RefreshCw, Sparkles, X } from 'lucide-react';
@@ -5,17 +6,17 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 const ACCENT_STYLES = {
-  play: { color: '#9d7aff', glow: 'rgba(157,122,255,0.45)', label: 'Gaming Dimension' },
-  blue: { color: '#4cc9ff', glow: 'rgba(76,201,255,0.45)', label: 'Gaming Dimension' },
-  learn: { color: '#f4c96b', glow: 'rgba(244,201,107,0.45)', label: 'Knowledge Kingdom' },
-  green: { color: '#f4c96b', glow: 'rgba(244,201,107,0.45)', label: 'Knowledge Kingdom' },
-  experiment: { color: '#e066ff', glow: 'rgba(224,102,255,0.45)', label: 'Experimental Dimension' },
-  purple: { color: '#e066ff', glow: 'rgba(224,102,255,0.45)', label: 'Experimental Dimension' },
-  explore: { color: '#35d6ff', glow: 'rgba(53,214,255,0.45)', label: 'Discovery Dimension' },
-  bronze: { color: '#3df5c4', glow: 'rgba(61,245,196,0.42)', label: 'Discovery Dimension' },
+  play: { color: '#9d7aff', glow: 'rgba(157,122,255,0.45)', label: 'Clockwork Arcade' },
+  blue: { color: '#4cc9ff', glow: 'rgba(76,201,255,0.45)', label: 'Clockwork Arcade' },
+  learn: { color: '#f4c96b', glow: 'rgba(244,201,107,0.45)', label: 'Curiosity Archive' },
+  green: { color: '#f4c96b', glow: 'rgba(244,201,107,0.45)', label: 'Curiosity Archive' },
+  experiment: { color: '#e066ff', glow: 'rgba(224,102,255,0.45)', label: 'Invention Lab' },
+  purple: { color: '#e066ff', glow: 'rgba(224,102,255,0.45)', label: 'Invention Lab' },
+  explore: { color: '#65e4e0', glow: 'rgba(53,214,255,0.45)', label: 'Discovery Deck' },
+  bronze: { color: '#3df5c4', glow: 'rgba(61,245,196,0.42)', label: 'Discovery Deck' },
 };
 
-export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll }) {
+export default function SurpriseModal({ isOpen, item, loading, onClose, onEnterWorld, onReroll }) {
   const navigate = useNavigate();
   const { theme: colorMode } = useTheme();
   const isLight = colorMode === 'light';
@@ -44,7 +45,9 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll
       window.location.href = item.url;
     } else {
       onClose();
-      navigate(item.url);
+      const world = WORLDS.find(w => w.route === item.url.split('?')[0]);
+      if (world) onEnterWorld({ ...world, route: item.url });
+      else navigate(item.url);
     }
   };
 
@@ -70,12 +73,12 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll
             onClick={(e) => e.stopPropagation()}
             className={`relative w-full max-w-lg rounded-3xl p-7 sm:p-8 border overflow-hidden ${
               isLight
-                ? 'bg-gradient-to-b from-white/95 via-[#f7f3ff]/96 to-[#efe8ff]/95 border-violet-300/45 text-[#171133]'
+                ? 'bg-gradient-to-b from-[#ffffff] via-[#faf8f4] to-[#f2eee6] border-[#9a7228]/25 text-[#181a20]'
                 : 'bg-gradient-to-b from-[#130f31]/95 via-[#0b0d24]/95 to-[#070817]/95 border-white/15'
             }`}
             style={{
               boxShadow: isLight
-                ? `0 28px 80px rgba(76, 29, 149, 0.22), 0 0 40px ${theme.glow}`
+                ? '0 28px 70px rgba(24, 26, 32, 0.16), 0 4px 16px rgba(154, 114, 40, 0.08)'
                 : `0 0 80px ${theme.glow}, 0 28px 80px rgba(0,0,0,0.8)`,
             }}
           >
@@ -108,9 +111,9 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll
                 }}
               >
                 <Sparkles className="w-3 h-3" />
-                {item?.label || theme.label}
+                {loading ? 'Surprise Me' : item?.label || theme.label}
               </span>
-              {item?.category && (
+              {!loading && item?.category && (
                 <span className="px-3 py-1 rounded-full text-[11px] tracking-[0.12em] uppercase text-slate-300 border border-white/10 bg-white/5">
                   {item.category}
                 </span>
@@ -118,14 +121,11 @@ export default function SurpriseModal({ isOpen, item, loading, onClose, onReroll
             </div>
 
             {loading ? (
-              <div className="relative py-10 flex flex-col items-center gap-4 text-center">
-                <div
-                  className="w-14 h-14 rounded-full border-2 border-transparent animate-spin"
-                  style={{ borderTopColor: theme.color, borderRightColor: '#38bdf8' }}
-                />
-                <p className="font-display text-lg tracking-[0.16em] text-violet-100">
-                  Opening a random rift...
-                </p>
+              <div role="status" className="relative space-y-4">
+                <p id="portal-relic-title" className="font-display">Finding your surprise...</p>
+                <div className="skeleton h-8 w-4/5" />
+                <div className="skeleton h-4" />
+                <div className="skeleton h-4 w-2/3" />
               </div>
             ) : (
               <div className="relative">

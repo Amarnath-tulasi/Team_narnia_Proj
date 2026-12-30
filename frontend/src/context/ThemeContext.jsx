@@ -6,11 +6,11 @@ const ThemeContext = createContext({
   setTheme: () => {},
 });
 
-const STORAGE_KEY = 'vismayora-theme';
+const STORAGE_KEY = 'the-curiosity-machine-theme';
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+  const stored = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem('vismayora-theme');
   if (stored === 'light' || stored === 'dark') return stored;
   return 'dark';
 }

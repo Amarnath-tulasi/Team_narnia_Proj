@@ -25,7 +25,7 @@ export default function FourWorldsSection({ onEnterWorld }) {
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <p className="font-display text-xs tracking-[0.5em] text-[#e6c27a]">
-            FOUR DIMENSIONS
+            ONE MACHINE, FOUR WORLDS
           </p>
           <h2
             id="worlds-heading"
@@ -34,11 +34,11 @@ export default function FourWorldsSection({ onEnterWorld }) {
             Choose Your World
           </h2>
           <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[#b6bad3]">
-            Hover to awaken each floating realm. Step inside to escape the ordinary.
+            Pick a game, follow a question, try an experiment or explore the web.
           </p>
         </div>
 
-        {/* Four GSAP-animated floating fantasy island portals (zero low-poly primitives) */}
+        {/* Four GSAP-animated illustration portals (zero low-poly primitives) */}
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
           {WORLDS.map((world, idx) => (
             <FloatingArtworkPortal

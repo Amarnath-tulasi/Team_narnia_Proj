@@ -810,3 +810,18 @@ a {
   }
 }
 
+.topic-skeleton { min-height: 13rem; }
+.topic-skeleton::after {
+  content: "";
+  display: block;
+  height: 8rem;
+  background: linear-gradient(currentColor 0 0) left top / 38% 12px no-repeat,
+              linear-gradient(currentColor 0 0) left 40% / 80% 24px no-repeat,
+              linear-gradient(currentColor 0 0) left 75% / 100% 14px no-repeat,
+              linear-gradient(currentColor 0 0) left bottom / 65% 14px no-repeat;
+  opacity: .12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic-skeleton::after { animation: topic-pulse 1.2s ease-in-out infinite alternate; }
+  @keyframes topic-pulse { to { opacity: .25; } }
+}

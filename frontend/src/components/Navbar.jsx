@@ -5,18 +5,18 @@ import { Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
 import { WORLDS } from '../data/worlds';
 import { useTheme } from '../context/ThemeContext';
 
-export function VismayoraLogo({ size = 28 }) {
+export function CuriosityMachineLogo({ size = 28 }) {
   return (
     <span className="inline-flex items-center gap-3 group">
       <img
-        src="/vismayora-sigil.svg"
-        alt="VISMAYORA emblem"
+        src="/curiosity-machine-sigil.svg"
+        alt=""
         width={size}
         height={size}
         className="transition-transform duration-500 group-hover:rotate-45 drop-shadow-[0_0_10px_rgba(182,138,255,0.65)]"
       />
-      <span className="font-display text-sm sm:text-base tracking-[0.34em] font-medium text-[#f3f0ff] uppercase">
-        VISMAYORA
+      <span className="font-display text-xs sm:text-sm tracking-[0.15em] leading-tight font-medium text-[#f3f0ff] uppercase">
+        The Curiosity <span className="block sm:inline">Machine</span>
       </span>
     </span>
   );
@@ -50,14 +50,14 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-        <Link to="/" aria-label="VISMAYORA Home" className="focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c27a]">
-          <VismayoraLogo />
+        <Link to="/" aria-label="The Curiosity Machine Home" className="focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e6c27a]">
+          <CuriosityMachineLogo />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex items-center gap-7 lg:gap-9">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-3 whitespace-nowrap xl:gap-9">
           <Link
             to="/"
-            className={`font-display text-[11px] lg:text-xs tracking-[0.28em] uppercase transition-colors duration-300 ${
+            className={`font-display text-[11px] xl:text-xs tracking-[0.18em] xl:tracking-[0.28em] uppercase transition-colors duration-300 ${
               isHome ? 'text-[#e6c27a]' : 'text-[#c9cbe0]/80 hover:text-white'
             }`}
           >
@@ -71,7 +71,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
                 key={world.id}
                 type="button"
                 onClick={() => onNavigateWorld(world)}
-                className={`font-display text-[11px] lg:text-xs tracking-[0.28em] uppercase transition-colors duration-300 ${
+                className={`font-display text-[11px] xl:text-xs tracking-[0.18em] xl:tracking-[0.28em] uppercase transition-colors duration-300 ${
                   active ? 'text-[#e6c27a]' : 'text-[#c9cbe0]/80 hover:text-white'
                 }`}
               >
@@ -87,7 +87,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
             className="inline-flex items-center gap-1.5 rounded-full font-display text-[11px] tracking-[0.22em] uppercase text-[#e6c27a]/90 hover:text-white border border-[#e6c27a]/35 hover:border-[#e6c27a] px-4 py-1.5 transition-colors duration-300"
           >
             <Sparkles className="w-3 h-3" />
-            Rift
+            Surprise Me
           </button>
 
           <button
@@ -101,7 +101,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
           </button>
         </nav>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
@@ -130,7 +130,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
-            className="md:hidden mx-4 mt-3 p-5 bg-[#0a0d22]/96 backdrop-blur-2xl border border-white/12 flex flex-col gap-3"
+            className="lg:hidden mx-4 mt-3 p-5 bg-[#0a0d22]/96 backdrop-blur-2xl border border-white/12 flex flex-col gap-3"
           >
             <Link
               to="/"

@@ -23,15 +23,6 @@ async function fetchJson(url, options = {}) {
   }
 }
 
-export async function getStatus() {
-  try {
-    const data = await fetchJson('/api/status');
-    return { live: true, ...data };
-  } catch {
-    return { live: false, database: 'preview', gemini_configured: false };
-  }
-}
-
 export async function getGames(categoryId = null) {
   const qs = categoryId ? `?category=${encodeURIComponent(categoryId)}` : '';
   try {
@@ -121,7 +112,7 @@ export async function getSurprise() {
   const pool = [
     ...FALLBACK_GAMES.map((g) => ({
       kind: 'game',
-      label: 'Play · Gaming Dimension',
+      label: 'Play · Clockwork Arcade',
       accent: 'play',
       title: g.name,
       description: g.description,
@@ -132,7 +123,7 @@ export async function getSurprise() {
     })),
     ...FALLBACK_EXPERIMENTS.map((d) => ({
       kind: 'experiment',
-      label: 'Experiment · Quantum Lab',
+      label: 'Experiment · Invention Lab',
       accent: 'experiment',
       title: d.name,
       description: d.description,
@@ -143,7 +134,7 @@ export async function getSurprise() {
     })),
     ...FALLBACK_EXPLORE.map((d) => ({
       kind: 'explore',
-      label: 'Explore · Discovery Dimension',
+      label: 'Explore · Discovery Deck',
       accent: 'explore',
       title: d.name,
       description: d.description,
@@ -154,14 +145,14 @@ export async function getSurprise() {
     })),
     ...FALLBACK_TOPICS.map((t) => ({
       kind: 'topic',
-      label: 'Learn · Knowledge Kingdom',
+      label: 'Learn · Curiosity Archive',
       accent: 'learn',
       title: t.title,
       description: t.description,
       category: t.category_name,
       url: `/learning?category=${t.category_id}`,
       external: false,
-      action_text: 'Open Realm',
+      action_text: 'Browse Topics',
     })),
   ];
   return { ...pool[Math.floor(Math.random() * pool.length)], live: false };

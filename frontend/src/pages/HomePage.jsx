@@ -14,7 +14,7 @@ export default function HomePage({ onEnterWorld, onSurprise }) {
 
   return (
     <div className="relative bg-[#080a18]">
-      <CinematicHero onEnterWorld={onEnterWorld} onExploreWorlds={scrollToWorlds} />
+      <CinematicHero onActivate={onSurprise} onExploreWorlds={scrollToWorlds} />
 
       <div className="relative z-10">
         <FourWorldsSection onEnterWorld={onEnterWorld} />
@@ -31,10 +31,10 @@ export default function HomePage({ onEnterWorld, onSurprise }) {
           />
           <div className="relative z-10 max-w-2xl mx-auto text-center">
             <p className="font-display text-xs tracking-[0.5em] uppercase text-[#e6c27a]">
-              Still Drifting?
+              Can&apos;t decide?
             </p>
             <h2 className="mt-5 font-display text-3xl sm:text-5xl font-semibold uppercase tracking-[0.12em] text-[#f3f0ff] hero-title-glow">
-              Let the rift choose
+              Let the machine choose
             </h2>
             <p className="mt-5 font-serif italic text-xl sm:text-2xl text-[#b6bad3]">
               One click opens a random game, mystery, experiment, or hidden corner of the web.

@@ -1,3 +1,4 @@
+import WorldMark from '../components/WorldMark';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -43,7 +44,7 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
   const handleRandom = async () => {
     const { item, live } = await getRandomDiscovery(group, selectedCat);
     onOpenSpotlight({
-      label: isExperiment ? 'Experiment · Quantum Lab' : 'Explore · Discovery Dimension',
+      label: isExperiment ? 'Experiment · Invention Lab' : 'Explore · Discovery Deck',
       accent: isExperiment ? 'experiment' : 'explore',
       category: item.category || world.badge,
       title: item.name,
@@ -68,17 +69,18 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
           to="/"
           className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.22em] uppercase text-slate-300 hover:text-white transition-colors mb-8"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Return to Multiverse
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to the Machine
         </Link>
 
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/15">
           <div className="max-w-2xl">
-            <span className="font-display text-[11px] tracking-[0.42em] uppercase text-[#e6c27a]">
+            <span className="flex items-center gap-3 font-display text-[11px] tracking-[0.26em] uppercase" style={{ color: "var(--world-" + world.id + ")" }}>
+              <WorldMark world={world} />
               WORLD {world.number} · {world.realm}
               {!isLive && ' · Preview'}
             </span>
             <h1
-              className="mt-4 font-display text-4xl sm:text-6xl font-medium uppercase tracking-[0.14em] text-[#f3f0ff]"
+              className="mt-4 font-display text-[clamp(1.5rem,7vw,2.25rem)] sm:text-6xl font-medium uppercase tracking-[0.14em] text-[#f3f0ff]"
               style={{ textShadow: `0 0 32px ${world.glowRgba}` }}
             >
               {world.name}
@@ -166,7 +168,7 @@ export default function DiscoveryWorldPage({ group, onOpenSpotlight }) {
                   <DiscoveryVisual name={item.name} imageUrl={item.image_url} accent={world.accent} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080a18]/55 via-transparent to-transparent" />
                   <span
-                    className="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center border border-white/35 text-[#080a18] transition-all duration-300 group-hover:scale-110"
+                    className="absolute bottom-3 right-3 w-10 h-10 rounded-full flex items-center justify-center border border-white/35 text-[#080a18] transition-all duration-300 group-hover:"
                     style={{
                       background: world.accent,
                       boxShadow: `0 0 22px ${world.glowRgba}`,

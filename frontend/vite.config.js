@@ -29,8 +29,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-          motion: ['gsap', 'framer-motion'],
+          motion: ['framer-motion'],
           react: ['react', 'react-dom', 'react-router-dom'],
         },
       },

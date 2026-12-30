@@ -15,24 +15,24 @@
     --border-subtle: rgba(255, 255, 255, 0.1);
     --world-play: #b68aff;
     --world-learn: #e6c27a;
-    --world-experiment: #67e8f9;
-    --world-explore: #7dd3fc;
+    --world-experiment: #ed91ff;
+    --world-explore: #65e4e0;
     color-scheme: dark;
   }
 
   html[data-theme='light'] {
-    --bg: #ffffff;
-    --bg-surface: #f7f7f8;
+    --bg: #faf8f4;
+    --bg-surface: #f2eee6;
     --bg-card: #ffffff;
-    --fg: #11111b;
-    --fg-soft: #272736;
-    --muted: #525260;
-    --gold: #78511a;
-    --border-subtle: rgba(17, 17, 27, 0.1);
-    --world-play: #4c1d95;
-    --world-learn: #78511a;
-    --world-experiment: #1e40af;
-    --world-explore: #0f766e;
+    --fg: #181a20;
+    --fg-soft: #343844;
+    --muted: #626775;
+    --gold: #9a7228;
+    --border-subtle: rgba(24, 26, 32, 0.1);
+    --world-play: #5b4b9e;
+    --world-learn: #9a7228;
+    --world-experiment: #843b8b;
+    --world-explore: #2f6652;
     color-scheme: light;
   }
 
@@ -55,15 +55,16 @@
     overflow-x: hidden;
   }
 
-  /* Pure clean editorial white background for Light Mode — zero lavender/blue wash */
+  /* Warm alabaster editorial background for Light Mode — zero lavender/blue wash */
   html[data-theme='light'] body {
-    background: #ffffff !important;
+    background: #faf8f4 !important;
     background-image: none !important;
   }
 }
 
 /* ============================================================
-   PURE EDITORIAL — Clean, Mature Light Mode
+   WARM ALABASTER EDITORIAL — Neat, Classy Light Mode
+   Palette: Alabaster (#faf8f4) · Linen (#f2eee6) · Obsidian (#181a20) · Brass (#9a7228)
    ============================================================ */
 html[data-theme='light'] .bg-\[\#080a18\],
 html[data-theme='light'] .bg-\[\#080a18\]\/88,
@@ -72,7 +73,7 @@ html[data-theme='light'] .bg-\[\#080a18\]\/35 {
   background-color: transparent !important;
 }
 
-/* Hide tinted colored blur glows / nebula overlays in Light Mode (keep hero scrims & warp transition!) */
+/* Hide tinted colored blur glows / nebula overlays in Light Mode (keep hero scrims & warp transition) */
 html[data-theme='light'] .pointer-events-none.blur-3xl,
 html[data-theme='light'] .pointer-events-none.fixed.inset-0:not(.portal-transition-overlay),
 html[data-theme='light'] #worlds > div.pointer-events-none,
@@ -83,71 +84,21 @@ html[data-theme='light'] .starfield-subtle {
   display: none !important;
 }
 
-/* Keep the warp tunnel transition crisp & cinematic even in Light Mode */
-html[data-theme='light'] .portal-transition-overlay {
-  display: flex !important;
-  background-color: #060714 !important;
-}
-html[data-theme='light'] .portal-transition-overlay h2,
-html[data-theme='light'] .portal-transition-overlay p {
-  color: #f7f4ff !important;
-}
-
-/* Explicitly keep hero white readability scrims crisp & visible in Light Mode */
-html[data-theme='light'] .hero-scrim-light {
-  display: block !important;
-  opacity: 1 !important;
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.96) 36%,
-    rgba(255, 255, 255, 0.65) 56%,
-    rgba(255, 255, 255, 0.08) 78%,
-    transparent 100%
-  ) !important;
-}
-
-html[data-theme='light'] .hero-fade-bottom {
-  display: block !important;
-  opacity: 1 !important;
-  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.72) 48%, transparent 100%) !important;
-}
-
-html[data-theme='light'] .hero-fade-top {
-  display: block !important;
-  opacity: 1 !important;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.96), transparent) !important;
-}
-
-/* Strong readable world CTA links inside #worlds in Light Mode */
-html[data-theme='light'] #worlds button > span:last-child {
-  color: #1f1b2e !important;
-  border-color: rgba(31, 27, 46, 0.35) !important;
-}
-html[data-theme='light'] #worlds button:hover > span:last-child {
-  color: #4c1d95 !important;
-  border-color: #4c1d95 !important;
-}
-
-/* Crisp dark ink on #worlds number tags & titles */
-html[data-theme='light'] #worlds button > p span {
-  color: #4c1d95 !important;
-}
-
+/* Header & frosted alabaster navigation */
 html[data-theme='light'] header {
-  border-color: rgba(22, 18, 43, 0.08) !important;
+  border-color: rgba(24, 26, 32, 0.08) !important;
 }
 
 html[data-theme='light'] header.backdrop-blur-xl {
-  background-color: rgba(250, 249, 252, 0.9) !important;
-  box-shadow: 0 4px 24px rgba(22, 18, 43, 0.06);
+  background-color: rgba(250, 248, 244, 0.9) !important;
+  box-shadow: 0 4px 20px rgba(24, 26, 32, 0.05);
 }
 
 html[data-theme='light'] header.bg-gradient-to-b {
   background-image: linear-gradient(
     to bottom,
-    rgba(250, 249, 252, 0.95),
-    rgba(250, 249, 252, 0.55),
+    rgba(250, 248, 244, 0.95),
+    rgba(250, 248, 244, 0.52),
     transparent
   ) !important;
 }
@@ -156,16 +107,16 @@ html[data-theme='light'] .bg-\[\#0a0d22\]\/96,
 html[data-theme='light'] .bg-\[\#0b0e21\],
 html[data-theme='light'] .bg-\[\#0c0f24\] {
   background-color: #ffffff !important;
-  box-shadow: 0 12px 32px rgba(22, 18, 43, 0.08);
+  box-shadow: 0 12px 32px rgba(24, 26, 32, 0.07);
 }
 
-/* Neutral crisp footer in Light Mode */
+/* Subtle linen footer in Light Mode */
 html[data-theme='light'] footer {
-  background: #f7f7f8 !important;
-  border-color: rgba(17, 17, 27, 0.08) !important;
+  background: #f2eee6 !important;
+  border-color: rgba(24, 26, 32, 0.09) !important;
 }
 
-/* Crisp, high-contrast charcoal-indigo ink */
+/* Rich obsidian charcoal ink for crisp hierarchy */
 html[data-theme='light'] .text-\[\#f3f0ff\],
 html[data-theme='light'] .text-\[\#f7f4ff\],
 html[data-theme='light'] .text-\[\#f3f0ff\]\/95,
@@ -174,31 +125,50 @@ html[data-theme='light'] .text-\[\#f3f0ff\]\/85,
 html[data-theme='light'] .text-white,
 html[data-theme='light'] .text-white\/95,
 html[data-theme='light'] .text-white\/90 {
-  color: #16122b !important;
+  color: #181a20 !important;
 }
 
-/* Keep crisp white text on solid dark/violet buttons */
+/* Classy obsidian charcoal primary buttons with crisp ivory text */
 html[data-theme='light'] .bg-\[\#7c3aed\],
 html[data-theme='light'] .bg-\[\#7c3aed\] *,
 html[data-theme='light'] .bg-violet-700,
 html[data-theme='light'] .bg-violet-700 * {
-  color: #ffffff !important;
+  color: #faf8f4 !important;
 }
 
-html[data-theme='light'] .bg-\[\#7c3aed\] {
-  background: #4c1d95 !important;
-  box-shadow: 0 8px 22px rgba(76, 29, 149, 0.24) !important;
+html[data-theme='light'] .bg-\[\#7c3aed\],
+html[data-theme='light'] .bg-violet-700 {
+  background: #1c1f2b !important;
+  box-shadow: 0 10px 26px rgba(24, 26, 32, 0.18) !important;
 }
 
-html[data-theme='light'] .bg-\[\#7c3aed\]:hover {
-  background: #5b21b6 !important;
+html[data-theme='light'] .bg-\[\#7c3aed\]:hover,
+html[data-theme='light'] .bg-violet-700:hover {
+  background: #2c3142 !important;
+  box-shadow: 0 14px 32px rgba(24, 26, 32, 0.24) !important;
 }
 
+html[data-theme='light'] .cta-purple-glow,
+html[data-theme='light'] .cta-purple-glow:hover {
+  box-shadow: 0 12px 28px rgba(24, 26, 32, 0.2) !important;
+}
+
+/* Antique brushed brass accent text */
 html[data-theme='light'] .text-\[\#e6c27a\],
 html[data-theme='light'] .text-\[\#e6c27a\]\/90 {
-  color: #7a5418 !important;
+  color: #9a7228 !important;
 }
 
+html[data-theme='light'] .bg-\[\#e6c27a\] {
+  background-color: #9a7228 !important;
+  color: #faf8f4 !important;
+}
+
+html[data-theme='light'] .bg-\[\#e6c27a\]:hover {
+  background-color: #7e5c1e !important;
+}
+
+/* Balanced warm slate secondary ink */
 html[data-theme='light'] .text-\[\#9ba0be\],
 html[data-theme='light'] .text-\[\#b6bad3\],
 html[data-theme='light'] .text-\[\#c9cbe0\]\/80,
@@ -209,7 +179,7 @@ html[data-theme='light'] .text-\[\#7c82a3\],
 html[data-theme='light'] .text-slate-200,
 html[data-theme='light'] .text-slate-300,
 html[data-theme='light'] .text-slate-300\/90 {
-  color: #4a4463 !important;
+  color: #525663 !important;
 }
 
 html[data-theme='light'] .text-violet-200,
@@ -218,7 +188,7 @@ html[data-theme='light'] .text-amber-100,
 html[data-theme='light'] .text-amber-200,
 html[data-theme='light'] .text-amber-200\/80,
 html[data-theme='light'] .text-amber-200\/75 {
-  color: #4c1d95 !important;
+  color: #846020 !important;
 }
 
 html[data-theme='light'] .border-white\/10,
@@ -231,89 +201,142 @@ html[data-theme='light'] .border-white\/\[0\.08\],
 html[data-theme='light'] .border-white\/\[0\.1\],
 html[data-theme='light'] .border-violet-300\/15,
 html[data-theme='light'] .border-amber-200\/15 {
-  border-color: rgba(22, 18, 43, 0.12) !important;
+  border-color: rgba(24, 26, 32, 0.11) !important;
 }
 
-/* Clean crisp white cards */
+/* Strong readable world CTA links & tags inside #worlds in Light Mode */
+html[data-theme='light'] #worlds button > span:last-child {
+  color: #181a20 !important;
+  border-color: rgba(24, 26, 32, 0.28) !important;
+}
+html[data-theme='light'] #worlds button:hover > span:last-child {
+  color: #9a7228 !important;
+  border-color: #9a7228 !important;
+}
+html[data-theme='light'] #worlds button > p span {
+  color: #9a7228 !important;
+}
+
+/* Clean alabaster orbit planet labels & legible dimension titles in #universe */
+html[data-theme='light'] #universe .orbit-planet span {
+  background: rgba(250, 248, 244, 0.94) !important;
+  color: #181a20 !important;
+  border-color: rgba(24, 26, 32, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(24, 26, 32, 0.08) !important;
+}
+html[data-theme='light'] #universe dl dt {
+  color: #181a20 !important;
+}
+html[data-theme='light'] #universe dl > div {
+  border-color: rgba(154, 114, 40, 0.35) !important;
+}
+
+/* Clean crisp white cards (Discovery, Home & Archive cards) */
 html[data-theme='light'] article[class*='from-\[\#17123a\]'],
 html[data-theme='light'] article[class*='from-\[\#131a3d\]'],
 html[data-theme='light'] article[class*='from-\[\#131234\]'] {
   background: #ffffff !important;
-  border-color: rgba(22, 18, 43, 0.1) !important;
-  box-shadow: 0 10px 28px rgba(22, 18, 43, 0.06) !important;
+  border-color: rgba(24, 26, 32, 0.1) !important;
+  box-shadow: 0 10px 28px rgba(24, 26, 32, 0.06) !important;
+}
+
+html[data-theme='light'] article[class*='from-\[\#131234\]'] span[class*='font-mono'] {
+  background: #f2eee6 !important;
+  color: #343844 !important;
+  border-color: rgba(24, 26, 32, 0.12) !important;
 }
 
 html[data-theme='light'] .bg-\[\#0d1430\]\/60 {
   background-color: #ffffff !important;
-  border-color: rgba(22, 18, 43, 0.1) !important;
+  border-color: rgba(24, 26, 32, 0.1) !important;
+}
+
+/* Active category pills on Play/Learn/Discovery pages in Light Mode */
+html[data-theme='light'] button[class*='bg-amber-400\/15'] {
+  background-color: rgba(154, 114, 40, 0.12) !important;
+  border-color: rgba(154, 114, 40, 0.55) !important;
+  box-shadow: none !important;
 }
 
 /* Clean crisp headline with no muddy shadow in Light Mode */
 html[data-theme='light'] .hero-title-glow {
-  text-shadow: 0 1px 16px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 16px rgba(250, 248, 244, 0.92);
 }
 
-/* Restyle the SAME hero artwork into a serene daylight silver-lavender tone */
+/* Restyle the hero artwork into a soft, airy daylight gallery tone */
 html[data-theme='light'] .hero-art-img {
-  filter: brightness(1.18) contrast(0.92) saturate(0.72) hue-rotate(8deg);
+  filter: brightness(1.16) contrast(0.9) saturate(0.68) sepia(0.08);
 }
 
 html[data-theme='light'] .hero-fog-layer {
-  opacity: 0.4 !important;
-  filter: brightness(1.8) saturate(0.5);
+  opacity: 0.25 !important;
+  filter: brightness(2) saturate(0.35);
 }
 
-/* Soft porcelain readability scrim over hero image in Light Mode */
+/* Warm alabaster readability scrims over hero image in Light Mode */
 html[data-theme='light'] .hero-scrim-light {
+  display: block !important;
+  opacity: 1 !important;
   background: linear-gradient(
     90deg,
-    rgba(250, 249, 252, 0.97) 0%,
-    rgba(250, 249, 252, 0.88) 38%,
-    rgba(244, 242, 248, 0.35) 66%,
-    rgba(244, 242, 248, 0.06) 100%
+    #faf8f4 0%,
+    rgba(250, 248, 244, 0.95) 36%,
+    rgba(250, 248, 244, 0.58) 58%,
+    rgba(250, 248, 244, 0.1) 80%,
+    transparent 100%
   ) !important;
 }
 
 html[data-theme='light'] .hero-fade-bottom {
-  background: linear-gradient(to top, #faf9fc 0%, rgba(250, 249, 252, 0.65) 45%, transparent 100%) !important;
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(to top, #faf8f4 0%, rgba(250, 248, 244, 0.72) 46%, transparent 100%) !important;
 }
 
 html[data-theme='light'] .hero-fade-top {
-  background: linear-gradient(to bottom, rgba(250, 249, 252, 0.94), transparent) !important;
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(to bottom, rgba(250, 248, 244, 0.94), transparent) !important;
 }
 
-/* Crisp framed circular medallions for the four floating islands in Light Mode */
+@media (max-width: 767px) {
+  .workshop-scene { top: 3.5rem; bottom: auto; height: max(20rem, 48svh); }
+  .hero-scrim-light, html[data-theme="light"] .hero-scrim-light {
+    background: linear-gradient(to bottom, transparent max(14rem, 34svh), var(--bg) max(23rem, 52svh)) !important;
+  }
+}
+
+/* Crisp gallery-framed circular medallions for the four floating islands in Light Mode */
 html[data-theme='light'] .island-artwork {
   mix-blend-mode: normal !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
   border-radius: 9999px;
-  border: 3px solid #ffffff;
-  filter: brightness(1.06) contrast(0.98) saturate(0.9);
+  border: 4px solid #ffffff;
+  filter: brightness(1.04) contrast(0.96) saturate(0.86);
   box-shadow:
-    0 0 0 1px rgba(22, 18, 43, 0.08),
-    0 18px 36px rgba(22, 18, 43, 0.14);
-}
-
-/* Tone down extra colored glow overlays inside Light Mode sections */
-html[data-theme='light'] #worlds > div.pointer-events-none,
-html[data-theme='light'] #universe .blur-3xl,
-html[data-theme='light'] .starfield-subtle {
-  opacity: 0.14 !important;
+    0 0 0 1px rgba(24, 26, 32, 0.08),
+    0 18px 36px rgba(24, 26, 32, 0.12);
 }
 
 html[data-theme='light'] button[class*='hover:border-\[\#e6c27a\]'] {
   background-color: rgba(255, 255, 255, 0.85) !important;
-  border-color: rgba(22, 18, 43, 0.2) !important;
-  color: #16122b !important;
+  border-color: rgba(24, 26, 32, 0.2) !important;
+  color: #181a20 !important;
 }
 
+html[data-theme='light'] button[class*='hover:border-\[\#e6c27a\]']:hover {
+  border-color: #9a7228 !important;
+  color: #9a7228 !important;
+}
+
+/* Subtle warm scrollbar in Light Mode */
 html[data-theme='light'] ::-webkit-scrollbar-track {
-  background: #f1eff6;
+  background: #f2eee6;
 }
 
 html[data-theme='light'] ::-webkit-scrollbar-thumb {
-  background: rgba(76, 29, 149, 0.28);
+  background: rgba(154, 114, 40, 0.35);
 }
 
 /* Dark mode luminous accents */

@@ -1,4 +1,4 @@
-// Unique symbolic visual banners for every Experiment & Explore item in VISMAYORA.
+// Unique symbolic visual banners for every Experiment & Explore item in The Curiosity Machine.
 // Prefers backend item.image_url whenever populated in the database.
 
 function MusicLabVisual() {

@@ -12,11 +12,11 @@ const SCENE_ICON = {
 };
 
 const SCENE_ART = {
-  arcade: '/art/world-play.jpg',
-  'galaxy-jar': '/art/world-experiment.jpg',
-  aurora: '/art/hero-citadel.jpg',
-  doorways: '/art/world-explore.jpg',
-  'mystery-arch': '/art/world-learn.jpg',
+  arcade: '/art/machine-play.jpg',
+  'galaxy-jar': '/art/machine-experiment.jpg',
+  aurora: '/art/machine-hero.jpg',
+  doorways: '/art/machine-explore.jpg',
+  'mystery-arch': '/art/machine-learn.jpg',
 };
 
 export default function BeyondCarousel({ onEnterWorld }) {
@@ -120,7 +120,7 @@ export default function BeyondCarousel({ onEnterWorld }) {
                       >
                         <div className="absolute inset-0 starfield-subtle opacity-55" />
                         <div
-                          className="relative w-24 h-24 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-500 group-hover:scale-110"
+                          className="relative w-24 h-24 rounded-full border border-white/15 flex items-center justify-center transition-transform duration-500 group-hover:"
                           style={{
                             background: `radial-gradient(circle, ${item.accent}35, transparent 72%)`,
                             boxShadow: `0 0 48px ${item.accent}38`,

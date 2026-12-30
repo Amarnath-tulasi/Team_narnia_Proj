@@ -1,8 +1,8 @@
-# VISMAYORA — Frontend Changelog
+# The Curiosity Machine — Frontend Changelog
 
 ## 1. Project Overview
 
-**VISMAYORA** is a cinematic multiverse web experience built to cure boredom across four distinct dimensions: **Play**, **Learn**, **Experiment**, and **Explore**.
+**The Curiosity Machine** is a cinematic multiverse web experience built to cure boredom across four distinct dimensions: **Play**, **Learn**, **Experiment**, and **Explore**.
 
 Upon inspecting the repository, no pre-existing React/Vite frontend directory was present — the project consisted exclusively of a **Flask + Jinja2 + MySQL/SQLite + Gemini AI** application (`app.py`, `routes/`, `models/`, `services/`, `database/`, `templates/`, `static/`, `tests/`).
 
@@ -12,7 +12,7 @@ To honor the strict backend-only protection rules while delivering the requested
 
 ## 2. New Components Created
 
-- `frontend/src/components/Navbar.jsx` — Minimal floating navigation bar with custom VISMAYORA SVG sigil, dimension orbs, active route indicator (`framer-motion` `layoutId`), Surprise Me portal trigger, and responsive mobile drawer.
+- `frontend/src/components/Navbar.jsx` — Minimal floating navigation bar with custom The Curiosity Machine SVG sigil, dimension orbs, active route indicator (`framer-motion` `layoutId`), Surprise Me portal trigger, and responsive mobile drawer.
 - `frontend/src/components/Footer.jsx` — Atmospheric minimal footer with live backend connection pill (`MySQL`, `SQLite Live`, or `Preview Mode`) and Gemini AI status indicator.
 - `frontend/src/components/SurpriseModal.jsx` — Enchanted dimensional relic modal supporting **Surprise Me**, random game picks, and random discovery picks with **Spin Again** rerolling and keyboard `Escape` dismissal.
 - `frontend/src/components/PortalTransition.jsx` — Fullscreen GSAP radial dimensional warp transition triggered when entering any of the four worlds (respects `prefers-reduced-motion`).
@@ -36,7 +36,7 @@ To honor the strict backend-only protection rules while delivering the requested
 - `frontend/tailwind.config.js`
 - `frontend/postcss.config.js`
 - `frontend/index.html`
-- `frontend/public/vismayora-sigil.svg`
+- `frontend/public/curiosity-machine-sigil.svg`
 - `frontend/src/index.css`
 - `frontend/src/main.jsx`
 - `frontend/src/App.jsx`
@@ -108,7 +108,7 @@ Restyled the landing page and world views to match the visual rhythm, typography
   - `frontend/src/components/UniverseIdeaSection.jsx` — `#universe` (*THE IDEA / A UNIVERSE OF CURIOSITY*) with radial-masked cosmic orbital hub and 2×2 world summary grid.
   - `frontend/src/components/BeyondCarousel.jsx` — `#beyond` (*A GLIMPSE / WHAT'S WAITING BEYOND?*) staggered horizontal editorial showcase (`01`–`05`) with circular `←` / `→` scroll controls.
   - `frontend/src/components/three/SingleWorldCanvas.jsx` — Dedicated interactive R3F island dioramas powering **PLAY** and **EXPERIMENT** inside the floating orbital medallions alongside the painted **LEARN** and **EXPLORE** islands.
-- **Updated Components**: `Navbar.jsx`, `Footer.jsx`, `FourWorldsSection.jsx`, `HomePage.jsx`, `PlayWorldPage.jsx`, `LearnWorldPage.jsx`, `DiscoveryWorldPage.jsx`, `App.jsx`, `index.css`, `tailwind.config.js`, `index.html`, `vismayora-sigil.svg`, `worlds.js`.
+- **Updated Components**: `Navbar.jsx`, `Footer.jsx`, `FourWorldsSection.jsx`, `HomePage.jsx`, `PlayWorldPage.jsx`, `LearnWorldPage.jsx`, `DiscoveryWorldPage.jsx`, `App.jsx`, `index.css`, `tailwind.config.js`, `index.html`, `curiosity-machine-sigil.svg`, `worlds.js`.
 - **Known Limitation**: Image generation hit a weekly quota limit (`RESOURCE_EXHAUSTED`) after generating `world-learn.jpg` and `world-explore.jpg`, so `PLAY`, `EXPERIMENT`, the `#universe` orbital centerpiece, and the first three `#beyond` editorial cards use custom interactive R3F 3D dioramas and layered cosmic SVG artwork instead of additional raster paintings. You can drop custom `.jpg` paintings into `frontend/public/art/` anytime.
 
 ---
@@ -191,7 +191,7 @@ Addressed visual feedback across the hero, Four Worlds row, Beyond carousel, and
 ## 15. Dark Mode & Light Mode ("Astral Daylight") Theme Toggle
 
 - **New `ThemeContext.jsx` (`frontend/src/context/ThemeContext.jsx`)**:
-  - Persists user choice in `localStorage` (`vismayora-theme`), defaulting to `'dark'`, and syncs `data-theme="dark" | "light"` plus Tailwind `dark` / `light` classes on `<html>`.
+  - Persists user choice in `localStorage` (`the-curiosity-machine-theme`), defaulting to `'dark'`, and syncs `data-theme="dark" | "light"` plus Tailwind `dark` / `light` classes on `<html>`.
 - **Dual-Theme CSS System (`frontend/src/index.css`)**:
   - **Dark Mode (Cosmic Night)**: Midnight-navy `#080a18`, starlight text `#f3f0ff`, warm gold `#e6c27a`, luminous violet `#7c3aed`.
   - **Light Mode (Astral Daylight)**: Pearlescent lavender-ivory `#f6f3fc`, elevated soft alabaster surfaces `#efeaf8` / `#ffffff`, deep indigo ink `#1a1438`, burnished gold `#9a6b16`, subtle purple-tinted borders, and adaptive hero/island blending (`.hero-scrim-light`, `.hero-fade-bottom`, `.hero-fade-top`, `.island-artwork`).
