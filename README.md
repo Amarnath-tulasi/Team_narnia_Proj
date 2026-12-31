@@ -1,8 +1,8 @@
-# Digital Discovery Platform (Working Title: The Curiosity Machine)
+# The Curiosity Machine
 
-A Flask + MySQL + Gemini AI web platform built to cure boredom with instant browser games, AI-powered knowledge rabbit holes, interactive experiments, and unexpected corners of the internet.
+The Curiosity Machine combines a React and Vite frontend with a Flask API, MySQL or SQLite storage, and optional Gemini topic generation.
 
-> **Note:** The platform name is fully configurable via `APP_NAME` and `APP_TAGLINE` in `.env` so you can rebrand it anytime without touching code.
+**For the React experience**, open [Vite on port 5173](http://127.0.0.1:5173/) after starting the frontend. Flask on port 5000 serves the API and its own pages. See the [frontend setup guide](./FRONTEND_SETUP.md) and [frontend changelog](./FRONTEND_CHANGELOG.md).
 
 ## Features
 
@@ -10,9 +10,23 @@ A Flask + MySQL + Gemini AI web platform built to cure boredom with instant brow
 - **Learn Something (`/learning`, `/topics`, `/topics/<id>`)** — Knowledge exploration across `Mysteries`, `Conspiracy Theories`, `Technology`, `Science`, `History`, `Psychology`, and `Space & Cosmos`. Generates fresh topics and structured deep dives via the **Gemini API** (with a curated offline fallback when no API key is set).
 - **Experiment (`/experiments`)** — Creative tools, physics simulations, and interactive web labs.
 - **Explore (`/explore`)** — Strange, beautiful, and unexpected corners of the web.
-- **Surprise Me (`/api/surprise`)** — Spins across every module to pick something random instantly.
+- **Surprise Me** — The middle reel shows the selected world. Each spin has a 70% chance of three different icons and a 30% chance of a matching **Curiosity Jackpot** with golden sparks. Both outcomes reveal a discovery.
+- **My Curiosity Cabinet (`/cabinet`)** — Bookmark discoveries and browse them as flashcards in four drawers. Favourites stay in the current browser. Each visit starts with the drawers closed.
+- **Themes and motion** — Choose light or dark mode. A mechanical iris opens onto each world. Reduced motion skips the iris and reel animations.
 
-## Quick Start
+## React quick start
+
+From the repository root, run the following commands with Node.js and npm installed.
+
+```bash
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+The four worlds can use bundled data while Flask is offline. For live recommendations, generated topics and article pages, start Flask in a second terminal at the repository root.
+
+## Flask quick start
 
 1. **Install dependencies:**
    ```bash
@@ -20,8 +34,8 @@ A Flask + MySQL + Gemini AI web platform built to cure boredom with instant brow
    ```
 
 2. **Configure environment:**
-   Copy `.env.example` to `.env` (already created locally) and fill in your credentials:
-   - `APP_NAME` — Platform display name (rename anytime)
+   Copy `.env.example` to `.env` if needed and configure the following settings.
+   - `APP_NAME` and `APP_TAGLINE` — Branding for Flask templates. The React frontend has separate copy.
    - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` — Your MySQL connection
    - `GEMINI_API_KEY` — Optional; enables live Gemini topic & deep-dive generation
 

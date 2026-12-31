@@ -1,0 +1,459 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  html[data-theme='dark'] {
+    --bg: #080a18;
+    --bg-surface: #0e122b;
+    --bg-card: rgba(20, 17, 48, 0.78);
+    --fg: #f3f0ff;
+    --fg-soft: #d7d3ef;
+    --muted: #9ba0be;
+    --gold: #e6c27a;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --world-play: #b68aff;
+    --world-learn: #e6c27a;
+    --world-experiment: #ed91ff;
+    --world-explore: #65e4e0;
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    --bg: #faf8f4;
+    --bg-surface: #f2eee6;
+    --bg-card: #ffffff;
+    --fg: #181a20;
+    --fg-soft: #343844;
+    --muted: #626775;
+    --gold: #9a7228;
+    --border-subtle: rgba(24, 26, 32, 0.1);
+    --world-play: #5b4b9e;
+    --world-learn: #9a7228;
+    --world-experiment: #843b8b;
+    --world-explore: #2f6652;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Manrope', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(109, 40, 217, 0.14), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 85% 65%, rgba(56, 189, 248, 0.08), transparent 60%);
+    transition: background-color 0.4s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  /* Warm alabaster editorial background for Light Mode — zero lavender/blue wash */
+  html[data-theme='light'] body {
+    background: #faf8f4 !important;
+    background-image: none !important;
+  }
+}
+
+/* ============================================================
+   WARM ALABASTER EDITORIAL — Neat, Classy Light Mode
+   Palette: Alabaster (#faf8f4) · Linen (#f2eee6) · Obsidian (#181a20) · Brass (#9a7228)
+   ============================================================ */
+html[data-theme='light'] .bg-\[\#080a18\],
+html[data-theme='light'] .bg-\[\#080a18\]\/88,
+html[data-theme='light'] .bg-\[\#080a18\]\/40,
+html[data-theme='light'] .bg-\[\#080a18\]\/35 {
+  background-color: transparent !important;
+}
+
+/* Hide tinted colored blur glows / nebula overlays in Light Mode (keep hero scrims & warp transition) */
+html[data-theme='light'] .pointer-events-none.blur-3xl,
+html[data-theme='light'] .pointer-events-none.fixed.inset-0:not(.portal-transition-overlay),
+html[data-theme='light'] #worlds > div.pointer-events-none,
+html[data-theme='light'] #universe .blur-3xl,
+html[data-theme='light'] #worlds .blur-3xl,
+html[data-theme='light'] .starfield-subtle {
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Header & frosted alabaster navigation */
+html[data-theme='light'] header {
+  border-color: rgba(24, 26, 32, 0.08) !important;
+}
+
+html[data-theme='light'] header.backdrop-blur-xl {
+  background-color: rgba(250, 248, 244, 0.9) !important;
+  box-shadow: 0 4px 20px rgba(24, 26, 32, 0.05);
+}
+
+html[data-theme='light'] header.bg-gradient-to-b {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(250, 248, 244, 0.95),
+    rgba(250, 248, 244, 0.52),
+    transparent
+  ) !important;
+}
+
+html[data-theme='light'] .bg-\[\#0a0d22\]\/96,
+html[data-theme='light'] .bg-\[\#0b0e21\],
+html[data-theme='light'] .bg-\[\#0c0f24\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 12px 32px rgba(24, 26, 32, 0.07);
+}
+
+/* Subtle linen footer in Light Mode */
+html[data-theme='light'] footer {
+  background: #f2eee6 !important;
+  border-color: rgba(24, 26, 32, 0.09) !important;
+}
+
+/* Rich obsidian charcoal ink for crisp hierarchy */
+html[data-theme='light'] .text-\[\#f3f0ff\],
+html[data-theme='light'] .text-\[\#f7f4ff\],
+html[data-theme='light'] .text-\[\#f3f0ff\]\/95,
+html[data-theme='light'] .text-\[\#f3f0ff\]\/92,
+html[data-theme='light'] .text-\[\#f3f0ff\]\/85,
+html[data-theme='light'] .text-white,
+html[data-theme='light'] .text-white\/95,
+html[data-theme='light'] .text-white\/90 {
+  color: #181a20 !important;
+}
+
+/* Classy obsidian charcoal primary buttons with crisp ivory text */
+html[data-theme='light'] .bg-\[\#7c3aed\],
+html[data-theme='light'] .bg-\[\#7c3aed\] *,
+html[data-theme='light'] .bg-violet-700,
+html[data-theme='light'] .bg-violet-700 * {
+  color: #faf8f4 !important;
+}
+
+html[data-theme='light'] .bg-\[\#7c3aed\],
+html[data-theme='light'] .bg-violet-700 {
+  background: #1c1f2b !important;
+  box-shadow: 0 10px 26px rgba(24, 26, 32, 0.18) !important;
+}
+
+html[data-theme='light'] .bg-\[\#7c3aed\]:hover,
+html[data-theme='light'] .bg-violet-700:hover {
+  background: #2c3142 !important;
+  box-shadow: 0 14px 32px rgba(24, 26, 32, 0.24) !important;
+}
+
+html[data-theme='light'] .cta-purple-glow,
+html[data-theme='light'] .cta-purple-glow:hover {
+  box-shadow: 0 12px 28px rgba(24, 26, 32, 0.2) !important;
+}
+
+/* Antique brushed brass accent text */
+html[data-theme='light'] .text-\[\#e6c27a\],
+html[data-theme='light'] .text-\[\#e6c27a\]\/90 {
+  color: #9a7228 !important;
+}
+
+html[data-theme='light'] .bg-\[\#e6c27a\] {
+  background-color: #9a7228 !important;
+  color: #faf8f4 !important;
+}
+
+html[data-theme='light'] .bg-\[\#e6c27a\]:hover {
+  background-color: #7e5c1e !important;
+}
+
+/* Balanced warm slate secondary ink */
+html[data-theme='light'] .text-\[\#9ba0be\],
+html[data-theme='light'] .text-\[\#b6bad3\],
+html[data-theme='light'] .text-\[\#c9cbe0\]\/80,
+html[data-theme='light'] .text-\[\#d7d3ef\]\/90,
+html[data-theme='light'] .text-\[\#cfd3ec\]\/75,
+html[data-theme='light'] .text-\[\#a3a8c3\],
+html[data-theme='light'] .text-\[\#7c82a3\],
+html[data-theme='light'] .text-slate-200,
+html[data-theme='light'] .text-slate-300,
+html[data-theme='light'] .text-slate-300\/90 {
+  color: #525663 !important;
+}
+
+html[data-theme='light'] .text-violet-200,
+html[data-theme='light'] .text-violet-200\/80,
+html[data-theme='light'] .text-amber-100,
+html[data-theme='light'] .text-amber-200,
+html[data-theme='light'] .text-amber-200\/80,
+html[data-theme='light'] .text-amber-200\/75 {
+  color: #846020 !important;
+}
+
+html[data-theme='light'] .border-white\/10,
+html[data-theme='light'] .border-white\/12,
+html[data-theme='light'] .border-white\/15,
+html[data-theme='light'] .border-white\/25,
+html[data-theme='light'] .border-white\/30,
+html[data-theme='light'] .border-white\/\[0\.06\],
+html[data-theme='light'] .border-white\/\[0\.08\],
+html[data-theme='light'] .border-white\/\[0\.1\],
+html[data-theme='light'] .border-violet-300\/15,
+html[data-theme='light'] .border-amber-200\/15 {
+  border-color: rgba(24, 26, 32, 0.11) !important;
+}
+
+/* Strong readable world CTA links & tags inside #worlds in Light Mode */
+html[data-theme='light'] #worlds button > span:last-child {
+  color: #181a20 !important;
+  border-color: rgba(24, 26, 32, 0.28) !important;
+}
+html[data-theme='light'] #worlds button:hover > span:last-child {
+  color: #9a7228 !important;
+  border-color: #9a7228 !important;
+}
+html[data-theme='light'] #worlds button > p span {
+  color: #9a7228 !important;
+}
+
+/* Clean alabaster orbit planet labels & legible dimension titles in #universe */
+html[data-theme='light'] #universe .orbit-planet span {
+  background: rgba(250, 248, 244, 0.94) !important;
+  color: #181a20 !important;
+  border-color: rgba(24, 26, 32, 0.16) !important;
+  box-shadow: 0 4px 14px rgba(24, 26, 32, 0.08) !important;
+}
+html[data-theme='light'] #universe dl dt {
+  color: #181a20 !important;
+}
+html[data-theme='light'] #universe dl > div {
+  border-color: rgba(154, 114, 40, 0.35) !important;
+}
+
+/* Clean crisp white cards (Discovery, Home & Archive cards) */
+html[data-theme='light'] article[class*='from-\[\#17123a\]'],
+html[data-theme='light'] article[class*='from-\[\#131a3d\]'],
+html[data-theme='light'] article[class*='from-\[\#131234\]'] {
+  background: #ffffff !important;
+  border-color: rgba(24, 26, 32, 0.1) !important;
+  box-shadow: 0 10px 28px rgba(24, 26, 32, 0.06) !important;
+}
+
+html[data-theme='light'] article[class*='from-\[\#131234\]'] span[class*='font-mono'] {
+  background: #f2eee6 !important;
+  color: #343844 !important;
+  border-color: rgba(24, 26, 32, 0.12) !important;
+}
+
+html[data-theme='light'] .bg-\[\#0d1430\]\/60 {
+  background-color: #ffffff !important;
+  border-color: rgba(24, 26, 32, 0.1) !important;
+}
+
+/* Active category pills on Play/Learn/Discovery pages in Light Mode */
+html[data-theme='light'] button[class*='bg-amber-400\/15'] {
+  background-color: rgba(154, 114, 40, 0.12) !important;
+  border-color: rgba(154, 114, 40, 0.55) !important;
+  box-shadow: none !important;
+}
+
+/* Clean crisp headline with no muddy shadow in Light Mode */
+html[data-theme='light'] .hero-title-glow {
+  text-shadow: 0 1px 16px rgba(250, 248, 244, 0.92);
+}
+
+/* Preserve the workshop colours. Keep the pale backdrop behind the copy. */
+html[data-theme='light'] .hero-art-img {
+  filter: none;
+  animation: none;
+}
+
+html[data-theme='light'] .hero-fog-layer {
+  display: none;
+}
+
+/* Warm alabaster readability scrims over hero image in Light Mode */
+html[data-theme='light'] .hero-scrim-light {
+  display: block !important;
+  opacity: 1 !important;
+  background: linear-gradient(
+    90deg,
+    #faf8f4 0%,
+    rgba(250, 248, 244, 0.94) 35%,
+    rgba(250, 248, 244, 0.76) 44%,
+    transparent 59%
+  ) !important;
+}
+
+html[data-theme='light'] .hero-fade-bottom {
+  display: block !important;
+  opacity: 1 !important;
+  height: 9%;
+  background: linear-gradient(to top, #faf8f4, transparent) !important;
+}
+
+html[data-theme='light'] .hero-fade-top {
+  display: block !important;
+  opacity: 1 !important;
+  height: 5rem;
+  background: linear-gradient(to bottom, rgba(250, 248, 244, 0.62), transparent) !important;
+}
+
+@media (min-width: 768px) {
+  html[data-theme='light'] .workshop-copy { max-width: min(43vw, 35rem); }
+  html[data-theme='light'] .workshop-copy .hero-title-glow { font-size: min(9.1vw, 8rem); }
+  html[data-theme='light'] .workshop-copy h1 span + span { font-size: min(3vw, 2.5rem); }
+}
+
+@media (max-width: 767px) {
+  .workshop-scene { top: 3.5rem; bottom: auto; height: max(20rem, 48svh); }
+  .hero-scrim-light, html[data-theme="light"] .hero-scrim-light {
+    background: linear-gradient(to bottom, transparent max(17rem, 40svh), var(--bg) max(22rem, 50svh)) !important;
+  }
+}
+
+/* Crisp gallery-framed circular medallions for the four floating islands in Light Mode */
+html[data-theme='light'] .island-artwork {
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 9999px;
+  border: 4px solid #ffffff;
+  filter: brightness(1.04) contrast(0.96) saturate(0.86);
+  box-shadow:
+    0 0 0 1px rgba(24, 26, 32, 0.08),
+    0 18px 36px rgba(24, 26, 32, 0.12);
+}
+
+html[data-theme='light'] button[class*='hover:border-\[\#e6c27a\]'] {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(24, 26, 32, 0.2) !important;
+  color: #181a20 !important;
+}
+
+html[data-theme='light'] button[class*='hover:border-\[\#e6c27a\]']:hover {
+  border-color: #9a7228 !important;
+  color: #9a7228 !important;
+}
+
+/* Subtle warm scrollbar in Light Mode */
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #f2eee6;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(154, 114, 40, 0.35);
+}
+
+/* Dark mode luminous accents */
+.hero-title-glow {
+  text-shadow:
+    0 0 32px rgba(196, 181, 253, 0.44),
+    0 0 72px rgba(124, 58, 237, 0.3);
+}
+
+.cta-purple-glow {
+  box-shadow:
+    0 0 28px rgba(124, 58, 237, 0.55),
+    0 12px 36px rgba(109, 40, 217, 0.35);
+}
+
+.cta-purple-glow:hover {
+  box-shadow:
+    0 0 42px rgba(139, 92, 246, 0.78),
+    0 16px 44px rgba(109, 40, 217, 0.48);
+}
+
+.starfield-subtle {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.75), transparent 100%),
+    radial-gradient(1px 1px at 38% 68%, rgba(216, 180, 254, 0.55), transparent 100%),
+    radial-gradient(1.5px 1.5px at 62% 24%, rgba(186, 230, 253, 0.65), transparent 100%),
+    radial-gradient(1px 1px at 82% 16%, rgba(255, 255, 255, 0.75), transparent 100%),
+    radial-gradient(1px 1px at 90% 60%, rgba(230, 194, 122, 0.6), transparent 100%),
+    radial-gradient(1px 1px at 26% 84%, rgba(196, 181, 253, 0.5), transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 80%, rgba(125, 211, 252, 0.5), transparent 100%);
+  background-size: 480px 480px;
+}
+
+.mask-island {
+  -webkit-mask-image: radial-gradient(circle at center, #000 38%, rgba(0, 0, 0, 0.65) 56%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 38%, rgba(0, 0, 0, 0.65) 56%, transparent 74%);
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(-2%, 0, 0); }
+  50% { transform: translate3d(2%, -1.5%, 0); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  animation: orbitSpin 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.orbit-planet {
+  animation: orbitCounterSpin 28s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.animate-kenburns {
+  animation: kenburns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mask-universe {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 44%, transparent 74%);
+  mask-image: radial-gradient(ellipse at center, #000 44%, transparent 74%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080a18;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.45);
+  border-radius: 999px;
+}
