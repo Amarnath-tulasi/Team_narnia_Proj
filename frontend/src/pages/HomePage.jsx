@@ -14,7 +14,7 @@ export default function HomePage({ onEnterWorld, onSurprise }) {
 
   return (
     <div className="relative bg-[#080a18]">
-      <CinematicHero onActivate={onSurprise} onExploreWorlds={scrollToWorlds} />
+      <CinematicHero onActivate={onSurprise} onExploreWorlds={scrollToWorlds} onEnterWorld={onEnterWorld} />
 
       <div className="relative z-10">
         <FourWorldsSection onEnterWorld={onEnterWorld} />

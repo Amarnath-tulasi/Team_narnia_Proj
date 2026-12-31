@@ -80,6 +80,19 @@ def test_learning_topics_and_detail_flow(client):
     assert b"Why It Matters" in details.data
 
 
+def test_topic_reader_api(client):
+    response = client.get("/api/topics/2")
+    assert response.status_code == 200
+    article = response.get_json()
+    assert article["topic"]["title"] == "The Dyatlov Pass Incident"
+    assert article["details"]["key_facts"]
+    assert "GEMINI_API_KEY" not in article["details"]["overview"]
+    assert all(t["id"] != 2 for t in article["related_topics"])
+    assert client.get("/api/topics/999999").status_code == 404
+    random_id = client.get("/api/topics/random?category=6").get_json()["id"]
+    assert client.get(f"/api/topics/{random_id}").get_json()["topic"]["category_id"] == 6
+
+
 def test_generate_topics_api(client):
     res = client.post("/api/topics/generate", json={"category_id": 8, "count": 4})
     assert res.status_code == 200

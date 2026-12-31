@@ -1,4 +1,4 @@
-// Thin API client preserving 100% compatibility with the untouched Flask backend routes.
+// API client for the Flask backend.
 // Falls back cleanly to mirrored seed data when running standalone without Flask.
 
 import {
@@ -8,9 +8,12 @@ import {
   FALLBACK_TOPICS,
 } from '../data/fallbackData';
 
-async function fetchJson(url, options = {}) {
+async function fetchJson(url, options = {}, timeoutMs = 4000) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const cancel = () => controller.abort();
+  if (options.signal?.aborted) cancel();
+  options.signal?.addEventListener('abort', cancel);
+  const timeout = setTimeout(cancel, timeoutMs);
   try {
     const res = await fetch(url, {
       ...options,
@@ -20,7 +23,27 @@ async function fetchJson(url, options = {}) {
     return await res.json();
   } finally {
     clearTimeout(timeout);
+    options.signal?.removeEventListener('abort', cancel);
   }
+}
+
+export async function getArticle(id, signal) {
+  const random = id === 'random';
+  if (!random && !/^\d+$/.test(id)) return null;
+  try {
+    const data = await fetchJson(`/api/topics/${id}`, { signal }, random ? 4000 : 45000);
+    if (random ? data?.id : data?.topic && data?.details) return data;
+  } catch (error) {
+    if (signal.aborted) throw error;
+  }
+  if (random) return FALLBACK_TOPICS[Math.floor(Math.random() * FALLBACK_TOPICS.length)];
+  const topic = FALLBACK_TOPICS.find(t => t.id === Number(id));
+  if (!topic) return null;
+  return {
+    topic,
+    details: null,
+    related_topics: FALLBACK_TOPICS.filter(t => t.category_id === topic.category_id && t.id !== topic.id),
+  };
 }
 
 export async function getGames(categoryId = null) {
@@ -153,7 +176,7 @@ export async function getSurprise() {
       category: t.category_name,
       url: `/learning?category=${t.category_id}`,
       external: false,
-      action_text: 'Browse Topics',
+      action_text: 'Read Article',
     })),
   ];
   return { ...pool[Math.floor(Math.random() * pool.length)], live: false };

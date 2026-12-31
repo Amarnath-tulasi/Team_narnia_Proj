@@ -1,0 +1,112 @@
+.reader {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  padding: 7rem 0 6rem;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+  --rule: color-mix(in srgb, var(--gold) 28%, transparent);
+}
+.reader-nav, .reader-nav a, .reader-label, .reader-facts h2, .reader-related a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.reader-nav, .reader-related a { justify-content: space-between; }
+.reader-nav {
+  font-size: .875rem;
+  color: var(--fg-soft);
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.reader a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.reader svg { flex-shrink: 0; }
+.reader-cover, .reader-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 5vw, 4rem) 0;
+}
+.reader-cover {
+  background: radial-gradient(ellipse at 80% 55%, var(--rule), transparent 45%);
+  border-bottom: 1px solid var(--rule);
+}
+.reader-label {
+  width: fit-content;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.reader h1, .reader h2 {
+  font-family: Cinzel, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.14;
+}
+.reader h1 {
+  margin: 1.1rem 0;
+  font-size: clamp(2rem, 4.6vw, 4.1rem);
+  text-wrap: balance;
+}
+.reader-cover p {
+  font: italic 500 clamp(1.35rem, 2vw, 1.72rem)/1.35 'Cormorant Garamond', Georgia, serif;
+  margin-bottom: 1.4rem;
+  color: var(--fg-soft);
+}
+.reader-illustration {
+  padding: 6px;
+  border-radius: 50% 50% 1rem 1rem;
+  border: 1px solid var(--gold);
+  background: #11152a;
+  box-shadow: 0 18px 38px #07091f33;
+}
+.reader-illustration > div {
+  height: clamp(205px, 22vw, 290px);
+  border-radius: inherit;
+}
+.reader-illustration > div > div { transform: scale(1.14); }
+.reader-body { align-items: start; }
+.reader h2 { font-size: clamp(1.4rem, 2vw, 1.85rem); margin-bottom: 1.1rem; }
+.reader-prose p {
+  color: var(--fg-soft);
+  font: 1.13rem/1.85 Georgia, serif;
+  max-width: 65ch;
+}
+.reader-prose p + p { margin-top: 1rem; }
+.reader-prose section + section { margin-top: 2.4rem; }
+.reader-facts {
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  padding: clamp(1.2rem, 2.3vw, 2rem);
+  background: var(--bg-card);
+}
+.reader-facts h2 { color: var(--gold); font-size: 1.35rem; }
+.reader-facts ol { counter-reset: fact; }
+.reader-facts li, .reader-questions li {
+  display: flex;
+  gap: .9rem;
+  color: var(--fg-soft);
+  line-height: 1.7;
+}
+.reader-facts li { font-size: .92rem; }
+.reader-facts li + li { border-top: 1px solid var(--border-subtle); margin-top: .85rem; padding-top: .85rem; }
+.reader-facts li::before {
+  counter-increment: fact;
+  content: counter(fact, decimal-leading-zero);
+  color: var(--gold);
+  font: .82rem/1.9 monospace;
+}
+.reader-questions, .reader-related { border-top: 1px solid var(--rule); padding-top: 2rem; }
+.reader-questions { padding-bottom: 2rem; }
+.reader-questions li { padding: .45rem 0; }
+.reader-questions li::before { content: '✦'; color: var(--gold); }
+.reader-related a { padding: 1rem 0; border-bottom: 1px solid var(--border-subtle); }
+.reader-related svg { color: var(--gold); }
+@media (max-width: 767px) {
+  .reader { padding-top: 6rem; }
+  .reader-cover, .reader-body { grid-template-columns: minmax(0, 1fr); }
+  .reader-illustration { width: min(100%, 340px); justify-self: center; }
+  .reader-prose p { font-size: 1.06rem; }
+  .reader-nav { font-size: .8rem; }
+}

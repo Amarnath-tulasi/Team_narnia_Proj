@@ -10,6 +10,7 @@ import PortalTransition from './components/PortalTransition';
 import HomePage from './pages/HomePage';
 import PlayWorldPage from './pages/PlayWorldPage';
 import LearnWorldPage from './pages/LearnWorldPage';
+import TopicPage from './pages/TopicPage';
 import DiscoveryWorldPage from './pages/DiscoveryWorldPage';
 import { getSurprise } from './services/api';
 import { ThemeProvider } from './context/ThemeContext';
@@ -65,17 +66,20 @@ function MultiverseApp() {
   }, []);
 
   const handleEnterWorld = useCallback(
-    (world) => {
+    (world, discovery) => {
       if (!world || transitionWorld) return;
-      if (reduced) navigate(world.route);
-      else setTransitionWorld(world);
+      if (reduced) {
+        navigate(world.route);
+        if (discovery) handleOpenSpotlight(discovery);
+      } else setTransitionWorld({ ...world, discovery });
     },
-    [navigate, reduced, transitionWorld]
+    [navigate, reduced, transitionWorld, handleOpenSpotlight]
   );
 
   const handleTransitionComplete = useCallback(() => {
+    if (transitionWorld?.discovery) handleOpenSpotlight(transitionWorld.discovery);
     setTransitionWorld(null);
-  }, []);
+  }, [transitionWorld, handleOpenSpotlight]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#080a18] text-[#f3f0ff]">
@@ -91,6 +95,7 @@ function MultiverseApp() {
           <Route path="/cabinet" element={<CabinetPage />} />
           <Route path="/games" element={<PlayWorldPage onOpenSpotlight={handleOpenSpotlight} />} />
           <Route path="/learning" element={<LearnWorldPage />} />
+          <Route path="/topics/:topicId" element={<TopicPage />} />
           <Route
             path="/experiments"
             element={<DiscoveryWorldPage group="experiment" onOpenSpotlight={handleOpenSpotlight} />}

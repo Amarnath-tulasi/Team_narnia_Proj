@@ -66,7 +66,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
           </Link>
 
           {WORLDS.map((world) => {
-            const active = pathname.startsWith(world.route);
+            const active = pathname.startsWith(world.route) || (world.id === 'learn' && pathname.startsWith('/topics/'));
             return (
               <button
                 key={world.id}
@@ -143,7 +143,7 @@ export default function Navbar({ onSurprise, onNavigateWorld }) {
               Home
             </Link>
             {WORLDS.map((world) => {
-              const active = pathname.startsWith(world.route);
+              const active = pathname.startsWith(world.route) || (world.id === 'learn' && pathname.startsWith('/topics/'));
               return (
                 <button
                   key={world.id}

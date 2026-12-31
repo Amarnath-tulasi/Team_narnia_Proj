@@ -42,9 +42,9 @@ export default function SurpriseModal({ isOpen, item, loading, spinning, onFinis
     if (!item?.url) return;
     if (item.external) {
       window.open(item.url, '_blank', 'noopener,noreferrer');
-    } else if (item.url.startsWith('/topics/') && item.live) {
-      // Flask deep-dive route
-      window.location.href = item.url;
+    } else if (item.articleUrl || item.url.startsWith('/topics/')) {
+      onClose();
+      navigate(item.articleUrl || item.url);
     } else {
       onClose();
       const world = WORLDS.find(w => w.route === item.url.split('?')[0]);

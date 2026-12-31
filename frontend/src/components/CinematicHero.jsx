@@ -1,23 +1,21 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useEnvironment';
+import WorkshopMotion from './WorkshopMotion';
 
 const item = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } },
 };
 
-export default function CinematicHero({ onActivate, onExploreWorlds }) {
+export default function CinematicHero({ onActivate, onExploreWorlds, onEnterWorld }) {
   const reduce = useReducedMotion();
-  const bgSrc = '/art/machine-hero.jpg';
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 40, damping: 18 });
   const sy = useSpring(my, { stiffness: 40, damping: 18 });
 
-  const sceneX = useTransform(sx, (v) => v * -16);
-  const sceneY = useTransform(sy, (v) => v * -10);
   const fogX = useTransform(sx, (v) => v * 34);
   const fogY = useTransform(sy, (v) => v * 14);
 
@@ -30,15 +28,7 @@ export default function CinematicHero({ onActivate, onExploreWorlds }) {
         my.set((event.clientY / window.innerHeight) * 2 - 1);
       }}
     >
-      {/* Layer 1: inventor workshop drifting gently against the mouse pointer */}
-      <motion.div className="workshop-scene absolute -inset-6 -z-30" style={{ x: sceneX, y: sceneY }}>
-        <img
-          src={bgSrc}
-          fetchpriority="high"
-          alt="A brass invention sends a controller, a book, a flask and an airship into the air."
-          className="hero-art-img animate-kenburns w-full h-full object-cover object-[94%_center] md:object-[76%_center] lg:object-[68%_center] brightness-[0.82] saturate-[1.08]"
-        />
-      </motion.div>
+      <WorkshopMotion reduced={reduce} onEnterWorld={onEnterWorld} />
 
       {/* Layer 2: drifting violet/indigo atmospheric fog moving with the pointer for depth */}
       <motion.div
@@ -73,7 +63,7 @@ export default function CinematicHero({ onActivate, onExploreWorlds }) {
         initial={reduce ? false : "hidden"}
         animate="show"
         transition={{ staggerChildren: 0.14, delayChildren: 0.12 }}
-        className="mx-auto w-full max-w-7xl px-5 pb-12 pt-[max(22rem,50svh)] sm:px-8 md:pt-28 md:pb-24"
+        className="mx-auto w-full max-w-7xl px-5 pb-12 pt-[max(25rem,54svh)] sm:px-8 md:pt-28 md:pb-24"
       >
         <div className="workshop-copy max-w-2xl">
           <motion.p
