@@ -266,7 +266,6 @@ html[data-theme='light'] .hero-title-glow {
 /* Preserve the workshop colours. Keep the pale backdrop behind the copy. */
 html[data-theme='light'] .hero-art-img {
   filter: none;
-  animation: none;
 }
 
 html[data-theme='light'] .hero-fog-layer {
@@ -307,7 +306,6 @@ html[data-theme='light'] .hero-fade-top {
 }
 
 @media (max-width: 767px) {
-  .workshop-scene { top: 3.5rem; bottom: auto; height: max(20rem, 48svh); }
   .hero-scrim-light, html[data-theme="light"] .hero-scrim-light {
     background: linear-gradient(to bottom, transparent max(17rem, 40svh), var(--bg) max(22rem, 50svh)) !important;
   }
@@ -382,12 +380,6 @@ html[data-theme='light'] ::-webkit-scrollbar-thumb {
   mask-image: radial-gradient(circle at center, #000 38%, rgba(0, 0, 0, 0.65) 56%, transparent 74%);
 }
 
-@keyframes kenburns {
-  0% { transform: scale(1) translate3d(0, 0, 0); }
-  50% { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
-  100% { transform: scale(1) translate3d(0, 0, 0); }
-}
-
 @keyframes drift {
   0%, 100% { transform: translate3d(-2%, 0, 0); }
   50% { transform: translate3d(2%, -1.5%, 0); }
@@ -412,11 +404,6 @@ html[data-theme='light'] ::-webkit-scrollbar-thumb {
 .orbit-planet {
   animation: orbitCounterSpin 28s linear infinite;
   transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.animate-kenburns {
-  animation: kenburns 26s ease-in-out infinite;
   will-change: transform;
 }
 

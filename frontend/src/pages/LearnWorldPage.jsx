@@ -104,13 +104,13 @@ export default function LearnWorldPage() {
               <Sparkles className="w-4 h-4" />
               {generating ? 'Finding new topics...' : 'Generate Fresh Topics'}
             </button>
-            <a
-              href="/topics/random"
+            <Link
+              to="/topics/random"
               className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-display text-xs tracking-[0.2em] uppercase font-medium text-[#e6c27a] border border-[#e6c27a]/40 hover:border-[#e6c27a] transition-colors"
             >
               <Dices className="w-4 h-4" />
               Surprise Me with a Topic
-            </a>
+            </Link>
           </div>
         </header>
 
@@ -186,7 +186,7 @@ export default function LearnWorldPage() {
               }`}
             >
               <SaveButton description={topic.description} compact world="learn" title={topic.title} url={`/topics/${topic.id}`} className="absolute top-3 right-3 z-10" />
-              <a href={`/topics/${topic.id}`} aria-label={`Read article: ${topic.title}`} className="flex flex-col flex-1 focus-visible:ring-2 focus-visible:ring-inset">
+              <Link to={`/topics/${topic.id}`} aria-label={`Read article: ${topic.title}`} className="flex flex-col flex-1 focus-visible:ring-2 focus-visible:ring-inset">
                 {/* Crisp Artwork Thumbnail */}
                 <div className="relative overflow-hidden">
                   <TopicVisual
@@ -247,7 +247,7 @@ export default function LearnWorldPage() {
                     />
                   </div>
                 </div>
-              </a>
+              </Link>
             </motion.article>
           ))}
         </div>

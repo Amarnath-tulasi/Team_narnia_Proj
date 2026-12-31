@@ -14,9 +14,16 @@ See the [setup guide](./FRONTEND_SETUP.md) for launch commands, artwork paths an
 ### World navigation and loading
 
 - Replaced the warp tunnel and animated traveller with a 1.35-second Canvas 2D mechanical iris. The blades close around a brass gear, navigation happens while the screen is covered, and world-coloured sparks accompany the reveal.
-- Switched the active hero and floating artwork effects to CSS and Framer Motion. The production build no longer ships the previous 820 kB Three.js chunk. Older scene files and dependencies remain in the repository.
+- Added a Canvas 2D startup sequence to the workshop hero. The gear turns, gauges rise, tubes glow and sparks follow the painted trails. The animation pauses offscreen or in a hidden tab. Reduced motion keeps the static illustration.
+- Animated the book, controller, potion and airship. Pulling the red lever speeds up the gear, lights the tubes and dispenses a discovery ticket. Selecting it opens the matching world and shows the same discovery.
+- CSS and Framer Motion handle floating artwork and pointer movement. The production build no longer ships the previous 820 kB Three.js chunk. Older scene files and dependencies remain in the repository.
 - Added loading skeletons to React and Flask topic generation. Changing categories invalidates pending results in React. Flask restores the previous cards if generation fails.
 - Reduced motion skips the iris and reel sequence and turns off floating artwork and skeleton pulsing.
+
+### Learn article reader
+
+- React now handles article links from Learn, Cabinet and Surprise Me. The reader keeps the site navigation and theme, with a topic illustration, a bookmark button, key facts, follow-up questions and related articles.
+- Added Flask JSON endpoints for article details and random topic selection. Direct Flask visits still serve the original templates. Removed the API configuration instructions from the curated story text.
 
 ### Mechanical Surprise Me
 

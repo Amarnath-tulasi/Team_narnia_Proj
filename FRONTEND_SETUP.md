@@ -18,7 +18,7 @@ Open [The Curiosity Machine](http://127.0.0.1:5173/) or the address Vite prints 
 
 For live data, follow the [Flask quick start](./README.md#flask-quick-start) in a second terminal. The default API server is [Flask on port 5000](http://127.0.0.1:5000/). Keep `GEMINI_API_KEY` in the backend environment. The app can use curated topics without it.
 
-[The Vite proxy](./frontend/vite.config.js) forwards `/api/*` and numeric article URLs such as `/topics/12` to Flask. If Flask runs on a different port, update both proxy targets.
+[The Vite proxy](./frontend/vite.config.js) forwards `/api/*` to Flask. React renders article URLs such as `/topics/12` and loads their content from `/api/topics/12`. If Flask runs on a different port, update the API proxy target.
 
 | Capability | With Flask offline |
 | --- | --- |
@@ -28,7 +28,7 @@ For live data, follow the [Flask quick start](./README.md#flask-quick-start) in 
 | Read a full article, including a saved article | Requires Flask and the matching topic ID |
 | Open external games or tools | Requires access to the external site |
 
-**Known routing limitation.** The current dev proxy only passes numeric topic paths to Flask. The Learn page’s `/topics/random` shortcut falls through to the React router. Open a topic card to test a full article through Vite.
+If Flask is offline, the reader shows a short preview for bundled topics and a retry option. The Random topic shortcut uses `/api/topics/random` and falls back to a bundled topic.
 
 ## Routes and artwork
 
@@ -39,11 +39,12 @@ The images live in [frontend/public/art](./frontend/public/art/). Replace the li
 | `/` | Inventor’s workshop | `machine-hero.jpg` |
 | `/games` | Play · Clockwork Arcade | `machine-play.jpg` |
 | `/learning` | Learn · Curiosity Archive | `machine-learn.jpg` |
+| `/topics/:topicId` | Learn article or random selection | Topic-specific illustrations |
 | `/experiments` | Experiment · Invention Lab | `machine-experiment.jpg` |
 | `/explore` | Explore · Discovery Deck | `machine-explore.jpg` |
 | `/cabinet` | My Curiosity Cabinet | CSS drawers and per-item illustrations |
 
-For new filenames, update [world metadata](./frontend/src/data/worlds.js), [CinematicHero](./frontend/src/components/CinematicHero.jsx) and the preload in [index.html](./frontend/index.html) as applicable. Keep the main subject on the right of the wide hero image so the desktop headline remains legible.
+For new filenames, update [world metadata](./frontend/src/data/worlds.js), [WorkshopMotion](./frontend/src/components/WorkshopMotion.jsx) and the preload in [index.html](./frontend/index.html) as applicable. The animated gear, gauges, tubes and sparks are positioned against the 1672 × 941 workshop illustration. If you change the composition, adjust those coordinates and the canvas dimensions to match.
 
 ## Browser storage
 
@@ -63,7 +64,7 @@ npm run build
 npm run preview
 ```
 
-Vite writes the build to `frontend/dist/`. For deployment, serve the built assets, forward API and article requests to Flask, and route other frontend paths to `index.html` so direct visits to `/cabinet` and world pages work.
+Vite writes the build to `frontend/dist/`. For deployment, serve the built assets, forward `/api/*` to Flask, and route frontend paths to `index.html` so direct visits to articles, the Cabinet and world pages work.
 
 ## Manual checks
 
@@ -73,5 +74,6 @@ Vite writes the build to `frontend/dist/`. For deployment, serve the built asset
 4. Save an item from each world. Open [My Curiosity Cabinet](http://127.0.0.1:5173/cabinet), check the counts and open a drawer. Save two items in one world to test Previous, Next and arrow keys with focus inside the deck.
 5. Visit Learn and return to the Cabinet. All drawers should be closed. Refresh, remove one bookmark and confirm the others remain.
 6. Generate topics in Learn and switch categories while the request is pending. The previous response should never replace the new category.
+7. Pull the red lever on the workshop, then select the printed ticket. Confirm that the world and discovery title match the ticket. Repeat with reduced motion enabled.
 
 See the [frontend changelog](./FRONTEND_CHANGELOG.md) for the design history.

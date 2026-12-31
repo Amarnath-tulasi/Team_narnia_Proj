@@ -288,9 +288,7 @@ class AIService:
                 f"Within {category_name.lower()}, few stories spark as many 'wait—how is that even possible?' moments.\n\n"
                 f"When researchers, enthusiasts, and historians dig into {title}, they typically examine the gap "
                 "between first impressions and verifiable evidence. That contrast—between intuition, documented facts, "
-                "and unanswered questions—is exactly what makes it such a rewarding rabbit hole to explore.\n\n"
-                "To unlock full AI-generated deep dives tailored dynamically to any topic, add your GEMINI_API_KEY "
-                "to the project's .env file and refresh this page."
+                "and unanswered questions—is exactly what makes it such a rewarding rabbit hole to explore."
             ),
             "key_facts": [
                 f"Categorized under {category_name}, making it a popular gateway into deeper curiosity threads.",

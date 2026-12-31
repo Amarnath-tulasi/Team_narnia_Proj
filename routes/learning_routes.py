@@ -92,11 +92,10 @@ def random_topic():
     return redirect(url_for("learning.topic_details", topic_id=topic["id"]))
 
 
-@learning_bp.route("/topics/<int:topic_id>")
-def topic_details(topic_id: int):
+def _article(topic_id: int):
     topic = TopicModel.get_by_id(topic_id)
     if not topic:
-        abort(404)
+        return None
 
     category_name = topic.get("category_name") or "General Curiosity"
     details = AIService.generate_topic_details(
@@ -110,12 +109,31 @@ def topic_details(topic_id: int):
         if t["id"] != topic["id"]
     ][:3]
 
-    return render_template(
-        "topic_details.html",
-        topic=topic,
-        details=details,
-        related_topics=related_topics,
-    )
+    return {"topic": topic, "details": details, "related_topics": related_topics}
+
+
+@learning_bp.route("/topics/<int:topic_id>")
+def topic_details(topic_id: int):
+    article = _article(topic_id)
+    if not article:
+        abort(404)
+    return render_template("topic_details.html", **article)
+
+
+@learning_bp.route("/api/topics/<int:topic_id>")
+def api_topic_details(topic_id: int):
+    article = _article(topic_id)
+    if not article:
+        return jsonify(error="Topic not found"), 404
+    return jsonify(article)
+
+
+@learning_bp.route("/api/topics/random")
+def api_random_topic():
+    topic = RecommendationService.recommend_topic(request.args.get("category", type=int))
+    if not topic:
+        return jsonify(error="No topics available"), 404
+    return jsonify(id=topic["id"])
 
 
 @learning_bp.route("/api/topics/generate", methods=["POST"])
